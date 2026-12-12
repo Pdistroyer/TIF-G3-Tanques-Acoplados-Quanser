@@ -1,0 +1,11 @@
+# Compilados de Simulink/QUARC (se regeneran con Ctrl+B)
+*.rt-win64
+*.slxc
+slprj/
+*_quarc_win64/
+*.autosave
+*.asv
+*.mexw64
+# Comprimidos
+*.rar
+*.zip

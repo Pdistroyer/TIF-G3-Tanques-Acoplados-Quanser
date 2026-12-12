@@ -1,0 +1,49 @@
+Inicio: 11-Dec-2026 22:11:31 | MATLAB 9.4.0.813654 (R2018a)
+BS   sana     | error real [-0.07 -0.07 -0.09 -0.05] | gemelo [0 0 0 0] cm
+BSI  sana     | error real [0.01 0 -0.01 0.01] | gemelo [0 0 0 0] cm
+LQR  sana     | error real [0 -0.04 -0.07 -0.04] | gemelo [0 0 0 0] cm
+LQI  sana     | error real [0.13 0.02 -0.07 0.03] | gemelo [0.16 0.03 -0.08 0.03] cm
+LQR  bomba80  | error real [-0.4 -0.41 -0.37 -0.38] | gemelo [-0.53 -0.56 -0.5 -0.53] cm
+LQI  bomba80  | error real [0.11 0.03 -0.06 0.02] | gemelo [0.15 0.03 -0.08 0.03] cm
+
+Maxima diferencia de error planta - gemelo: 0.15 cm (6 casos)
+sana         BS   | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.4 | sV 0.075  (0.5 s)
+sana         BSI  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.4 | sV 0.084  (0.4 s)
+sana         LQR  | err [0 0 0 0] cm | ts [28 35 28] s | L1max 14.4 | sV 0.067  (0.4 s)
+sana         LQI  | err [0.16 0.03 -0.08 0.03] cm | ts [42 52 39] s | L1max 15.6 | sV 0.130  (0.5 s)
+sana         RBF  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.4 | sV 0.089  (0.7 s)
+bomba80      BS   | err [-0.07 -0.07 -0.07 -0.07] cm | ts [19 26 19] s | L1max 15.4 | sV 0.084  (0.4 s)
+bomba80      BSI  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.5 | sV 0.091  (0.4 s)
+bomba80      LQR  | err [-0.53 -0.56 -0.5 -0.53] cm | ts [Inf Inf Inf] s | L1max 13.9 | sV 0.095  (0.4 s)
+bomba80      LQI  | err [0.15 0.03 -0.08 0.03] cm | ts [44 53 41] s | L1max 15.6 | sV 0.184  (0.4 s)
+bomba80      RBF  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.5 | sV 0.089  (0.6 s)
+catalogo     BS   | err [0.59 0.63 0.55 0.59] cm | ts [Inf Inf Inf] s | L1max 15.6 | sV 0.091  (0.4 s)
+catalogo     BSI  | err [0.02 0 -0.01 0] cm | ts [18 26 18] s | L1max 15.2 | sV 0.103  (0.4 s)
+catalogo     LQR  | err [1.94 2.18 1.71 1.94] cm | ts [Inf Inf Inf] s | L1max 16.3 | sV 0.080  (0.4 s)
+catalogo     LQI  | err [0.2 0.04 -0.06 0.04] cm | ts [45 47 43] s | L1max 16.0 | sV 0.148  (0.4 s)
+catalogo     RBF  | err [0.01 0.01 0.01 0.01] cm | ts [17 26 17] s | L1max 15.4 | sV 0.112  (0.6 s)
+cat_bomba80  BS   | err [0.53 0.57 0.49 0.53] cm | ts [Inf Inf Inf] s | L1max 15.6 | sV 0.102  (0.4 s)
+cat_bomba80  BSI  | err [0.01 0 -0.01 0] cm | ts [18 26 18] s | L1max 15.3 | sV 0.115  (0.4 s)
+cat_bomba80  LQR  | err [1.38 1.59 1.18 1.38] cm | ts [Inf Inf Inf] s | L1max 15.7 | sV 0.114  (0.4 s)
+cat_bomba80  LQI  | err [0.19 0.04 -0.08 0.04] cm | ts [46 53 45] s | L1max 16.0 | sV 0.205  (0.4 s)
+cat_bomba80  RBF  | err [0.01 0.01 0.01 0.01] cm | ts [17 26 17] s | L1max 15.5 | sV 0.122  (0.6 s)
+robustez     BS   | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.5 | sV 0.211  (0.4 s)
+robustez     BSI  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.5 | sV 0.263  (0.4 s)
+robustez     LQR  | err [0 0.01 0 0] cm | ts [28 35 28] s | L1max 14.4 | sV 0.069  (0.4 s)
+robustez     LQI  | err [0.16 0.04 -0.08 0.03] cm | ts [42 52 40] s | L1max 15.6 | sV 0.138  (0.4 s)
+robustez     RBF  | err [0 0 0 0] cm | ts [18 27 18] s | L1max 15.5 | sV 0.277  (0.6 s)
+
+=== Comprobaciones ===
+Catalogo: BS-RBF con menos error que BS v1m      OK
+Catalogo: BS-RBF con menos error que LQR         OK
+Catalogo: BS-RBF con error < 0,1 cm              OK
+Bomba 80: BS-RBF con error < 0,1 cm              OK
+Robustez: BS-RBF con error < 0,1 cm              OK
+Robustez: BS-RBF sigma_V < 1 V (sin oscilar)     OK
+Mapa: |d2 - Delta2| a 15 cm < 0,05 cm/s          OK
+Catalogo: LQR es el de mayor error               OK
+Bomba 80: BS v1m con menos error que LQR         OK
+Catalogo: BSI y BS-RBF difieren < 0,05 cm        OK
+Mapa a 15 cm: d2 = 0.265, Delta2 real = 0.243 cm/s
+
+TODO OK en 0.4 min. Revisar las comprobaciones (todas deben decir OK).

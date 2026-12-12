@@ -1,0 +1,3412 @@
+Model {
+  Name			  "coupled_tanks_lqi"
+  Version		  9.1
+  SavedCharacterEncoding  "windows-1252"
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.256"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+    NumProvidedFunctions    0
+    NumRequiredFunctions    0
+    NumResetEvents	    0
+    HasInitializeEvent	    0
+    HasTerminateEvent	    0
+    IsExportFunctionModel   0
+    NumParameterArguments   0
+    NumExternalFileReferences 3
+    ExternalFileReference {
+      Reference		      "quarc_library/Data Acquisition/Generic/Configuration/HIL Initialize"
+      Path		      "coupled_tanks_lqi/HIL Initialize"
+      SID		      "35"
+      Type		      "LIBRARY_BLOCK"
+    }
+    ExternalFileReference {
+      Reference		      "quarc_library/Data Acquisition/Generic/Immediate I//O/HIL Read Analog"
+      Path		      "coupled_tanks_lqi/HIL Read Analog"
+      SID		      "50"
+      Type		      "LIBRARY_BLOCK"
+    }
+    ExternalFileReference {
+      Reference		      "quarc_library/Data Acquisition/Generic/Immediate I//O/HIL Write Analog"
+      Path		      "coupled_tanks_lqi/HIL Write Analog"
+      SID		      "36"
+      Type		      "LIBRARY_BLOCK"
+    }
+    OrderedModelArguments   1
+  }
+  DiagnosticSuppressor	  "on"
+  SuppressorTable	  "22 serialization::archive 11 0 6 0 0 0 8 0"
+  Notes			  ""
+  NotesPlugin		  "on"
+  LogicAnalyzerGraphicalSettings ""
+  LogicAnalyzerPlugin	  "on"
+  LogicAnalyzerSignalOrdering ""
+  CustomCodeFunctionData  ""
+  SLCCPlugin		  "on"
+  PostLoadFcn		  "try, qc_set_target_type(getConfigSet(bdroot, 'QUARC Default Target Configuration')); catch, warning("
+  "'QUARC no esta disponible en esta PC: el modelo se puede ver pero no compilar'); end; cd(fileparts(get_param(bdroot,"
+  "'FileName'))); parametros_lqi;"
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  DataTypeOverrideAppliesTo "AllNumericTypes"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  UserBdParams		  "CheckForProblematicBlocks"
+  LastSavedArchitecture	  "win64"
+  Object {
+    $PropName		    "BdWindowsInfo"
+    $ObjectID		    1
+    $ClassName		    "Simulink.BDWindowsInfo"
+    Object {
+      $PropName		      "WindowsInfo"
+      $ObjectID		      2
+      $ClassName	      "Simulink.WindowInfo"
+      IsActive		      [1]
+      Location		      [-8.0, -8.0, 1936.0, 1056.0]
+      Object {
+	$PropName		"ModelBrowserInfo"
+	$ObjectID		3
+	$ClassName		"Simulink.ModelBrowserInfo"
+	Visible			[0]
+	DockPosition		"Left"
+	Width			[50]
+	Height			[50]
+	Filter			[9]
+      }
+      Object {
+	$PropName		"ExplorerBarInfo"
+	$ObjectID		4
+	$ClassName		"Simulink.ExplorerBarInfo"
+	Visible			[1]
+      }
+      Object {
+	$PropName		"EditorsInfo"
+	$ObjectID		5
+	$ClassName		"Simulink.EditorInfo"
+	IsActive		[1]
+	ViewObjType		"SimulinkTopLevel"
+	LoadSaveID		"0"
+	Extents			[1882.0, 875.0]
+	ZoomFactor		[1.0]
+	Offset			[-139.46484375, -155.5]
+      }
+      Object {
+	$PropName		"DockComponentsInfo"
+	$ObjectID		6
+	$ClassName		"Simulink.DockComponentInfo"
+	Type			"GLUE2:PropertyInspector"
+	ID			"Property Inspector"
+	Visible			[0]
+	CreateCallback		""
+	UserData		""
+	Floating		[0]
+	DockPosition		"Right"
+	Width			[640]
+	Height			[480]
+      }
+      WindowState	      "AAAA/wAAAAD9AAAAAgAAAAAAAAC9AAAB+PwCAAAAA/sAAAAWAEQAbwBjAGsAVwBpAGQAZwBlAHQAMwEAAAAxAAAB+AAAA"
+      "AAAAAAA+wAAABYARABvAGMAawBXAGkAZABnAGUAdAA0AAAAAAD/////AAAAAAAAAAD7AAAAUgBHAEwAVQBFADIAIAB0AHIAZQBlACAAYwBvAG0Ac"
+      "ABvAG4AZQBuAHQALwBHAEwAVQBFADIAIAB0AHIAZQBlACAAYwBvAG0AcABvAG4AZQBuAHQAAAAAAP////8AAABjAP///wAAAAEAAAAAAAAAAPwCA"
+      "AAAAfsAAABUAEcATABVAEUAMgA6AFAAcgBvAHAAZQByAHQAeQBJAG4AcwBwAGUAYwB0AG8AcgAvAFAAcgBvAHAAZQByAHQAeQAgAEkAbgBzAHAAZ"
+      "QBjAHQAbwByAAAAAAD/////AAAAKwD///8AAAeAAAADpAAAAAEAAAACAAAAAQAAAAL8AAAAAQAAAAIAAAAP/////wAAAAAA/////wAAAAAAAAAA/"
+      "////wEAAAAA/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/"
+      "////wEAAAB5/////wAAAAAAAAAA/////wEAAADa/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/////wEAAAFT/////wAAAAAAAAAA/"
+      "////wAAAAAA/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA/////wEAAALt/////wAAAAAAAAAA/"
+      "////wEAAAMc/////wAAAAAAAAAA/////wAAAAAA/////wAAAAAAAAAA"
+    }
+  }
+  HideAutomaticNames	  on
+  CheckForProblematicBlocks "on"
+  Created		  "Tue Jul 31 14:07:54 2001"
+  Creator		  "MLevis"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "Electronica"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Fri Nov 13 20:03:59 2026"
+  RTWModifiedTimeStamp	  716500948
+  ModelVersionFormat	  "1.%<AutoIncrement:256>"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  PortDataTypeDisplayFormat "AliasTypeOnly"
+  ShowEditTimeErrors	  on
+  ShowEditTimeWarnings	  on
+  ShowEditTimeAdvisorChecks off
+  ShowPortUnits		  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  VariantCondition	  off
+  ShowSubsystemDomainSpec off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ShowVisualizeInsertedRTB on
+  ShowMarkup		  on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  BlockVariantConditionDataTip off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  FunctionConnectors	  off
+  BrowserLookUnderMasks	  off
+  MultiThreadCoSim	  on
+  SimulationMode	  "external"
+  VisualizeLoggedSignalsWhenLoggingToFile off
+  PauseTimes		  "5"
+  NumberOfSteps		  1
+  SnapshotBufferSize	  10
+  SnapshotInterval	  10
+  NumberOfLastSnapshots	  0
+  EnablePacing		  off
+  PacingRate		  1
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  Object {
+    $PropName		    "DataLoggingOverride"
+    $ObjectID		    7
+    $ClassName		    "Simulink.SimulationData.ModelLoggingInfo"
+    model_		    "coupled_tanks_lqi"
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      "coupled_tanks_lqi"
+      PropName		      "logAsSpecifiedByModels_"
+    }
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      ""
+      PropName		      "logAsSpecifiedByModelsSSIDs_"
+    }
+  }
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  400000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  OrderedModelArguments	  on
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      8
+      Version		      "1.18.0"
+      DisabledProps	      []
+      Description	      ""
+      Array {
+	Type			"Handle"
+	Dimension		9
+	Simulink.SolverCC {
+	  $ObjectID		  9
+	  Version		  "1.18.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "PositivePriorityOrder"
+	    PropName		    "DisabledProps"
+	  }
+	  Description		  ""
+	  StartTime		  "0.0"
+	  StopTime		  "inf"
+	  AbsTol		  "auto"
+	  AutoScaleAbsTol	  "on"
+	  FixedStep		  "0.002"
+	  InitialStep		  "auto"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  EnableMultiTasking	  on
+	  ConcurrentTasks	  off
+	  Solver		  "ode1"
+	  SolverName		  "ode1"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverInfoToggleStatus  off
+	  IsAutoAppliedInSIP	  off
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  on
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	  SampleTimeProperty	  []
+	  DecoupledContinuousIntegration off
+	  MinimalZcImpactIntegration off
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  10
+	  Version		  "1.18.0"
+	  DisabledProps		  []
+	  Description		  ""
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Array"
+	  SignalLoggingSaveFormat "ModelDataLogs"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  VisualizeSimOutput	  on
+	  StreamToWorkspace	  off
+	  StreamVariableName	  "streamout"
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	  LoggingToFile		  off
+	  DatasetSignalFormat	  "timeseries"
+	  LoggingFileName	  "out.mat"
+	  LoggingIntervals	  "[-inf, inf]"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  11
+	  Version		  "1.18.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    8
+	    Cell		    "BooleansAsBitfields"
+	    Cell		    "PassReuseOutputArgsAs"
+	    Cell		    "PassReuseOutputArgsThreshold"
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    Cell		    "UseSpecifiedMinMax"
+	    PropName		    "DisabledProps"
+	  }
+	  Description		  ""
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  DefaultParameterBehavior "Tunable"
+	  UseDivisionForNetSlopeComputation "off"
+	  UseFloatMulNetSlope	  off
+	  DefaultUnderspecifiedDataType	"double"
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  CachingGlobalReferences off
+	  GlobalBufferReuse	  on
+	  StrengthReduction	  off
+	  AdvancedOptControl	  ""
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  PassReuseOutputArgsThreshold 12
+	  ExpressionDepthLimit	  2147483647
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  ActiveStateOutputEnumStorageType "Native Integer"
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  LifeSpan		  "inf"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "off"
+	  AccelVerboseBuild	  off
+	  OptimizeBlockOrder	  "off"
+	  OptimizeDataStoreBuffers on
+	  BusAssignmentInplaceUpdate on
+	  DifferentSizesBufferReuse off
+	  OptimizationLevel	  "level2"
+	  OptimizationPriority	  "Balanced"
+	  OptimizationCustomize	  on
+	  UseRowMajorAlgorithm	  off
+	  LabelGuidedReuse	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  12
+	  Version		  "1.18.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "UseOnlyExistingSharedCode"
+	    PropName		    "DisabledProps"
+	  }
+	  Description		  ""
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  StringTruncationChecking "error"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "UseLocalSettings"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  ExportedTasksRateTransMsg "none"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "warning"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  UseOnlyExistingSharedCode "error"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "error"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  AllowSymbolicDim	  on
+	  RowMajorDimensionSupport off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  ChecksumConsistencyForSSReuse	"none"
+	  LibraryContextMissingDiagnostic "none"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "ErrorLevel1"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  SymbolicDimMinMaxWarning "warning"
+	  LossOfSymbolicDimsSimulationWarning "warning"
+	  LossOfSymbolicDimsCodeGenerationWarning "error"
+	  SymbolicDimsDataTypeCodeGenerationDiagnostic "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnreachableExecutionPathDiag "warning"
+	  SFUndirectedBroadcastEventsDiag "warning"
+	  SFTransitionActionBeforeConditionDiag	"warning"
+	  SFOutputUsedAsStateInMooreChartDiag "error"
+	  SFTemporalDelaySmallerThanSampleTimeDiag "warning"
+	  SFSelfTransitionDiag	  "warning"
+	  SFExecutionAtInitializationDiag "none"
+	  SFMachineParentedDataDiag "warning"
+	  IntegerSaturationMsg	  "warning"
+	  AllowedUnitSystems	  "all"
+	  UnitsInconsistencyMsg	  "warning"
+	  AllowAutomaticUnitConversions	on
+	  RCSCRenamedMsg	  "warning"
+	  RCSCObservableMsg	  "warning"
+	  ForceCombineOutputUpdateInSim	off
+	  UnitDatabase		  ""
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  13
+	  Version		  "1.18.0"
+	  DisabledProps		  []
+	  Description		  ""
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerLongLong	  64
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdBitPerSizeT	  32
+	  ProdBitPerPtrDiffT	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdLongLongMode	  off
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerLongLong	  64
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetBitPerSizeT	  32
+	  TargetBitPerPtrDiffT	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetLongLongMode	  off
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	  UseEmbeddedCoderFeatures on
+	  UseSimulinkCoderFeatures on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  14
+	  Version		  "1.18.0"
+	  DisabledProps		  []
+	  Description		  ""
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  EnableRefExpFcnMdlSchedulingChecks on
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelDependencies	  ""
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  15
+	  Version		  "1.18.0"
+	  DisabledProps		  []
+	  Description		  ""
+	  SimCustomSourceCode	  ""
+	  SimCustomHeaderCode	  ""
+	  SimCustomInitializer	  ""
+	  SimCustomTerminator	  ""
+	  SimReservedNameArray	  []
+	  SimUserSources	  ""
+	  SimUserIncludeDirs	  ""
+	  SimUserLibraries	  ""
+	  SimUserDefines	  ""
+	  SimCustomCompilerFlags  ""
+	  SimCustomLinkerFlags	  ""
+	  SFSimEcho		  on
+	  SimCtrlC		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	  SimGenImportedTypeDefs  off
+	  ModelFunctionsGlobalVisibility "on"
+	  CompileTimeRecursionLimit 50
+	  EnableRuntimeRecursion  on
+	  MATLABDynamicMemAlloc	  on
+	  MATLABDynamicMemAllocThreshold 65536
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  16
+	  Version		  "1.18.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    16
+	    Cell		    "IncludeHyperlinkInReport"
+	    Cell		    "GenerateTraceInfo"
+	    Cell		    "GenerateTraceReport"
+	    Cell		    "GenerateTraceReportSl"
+	    Cell		    "GenerateTraceReportSf"
+	    Cell		    "GenerateTraceReportEml"
+	    Cell		    "PortableWordSizes"
+	    Cell		    "GenerateWebview"
+	    Cell		    "GenerateCodeMetricsReport"
+	    Cell		    "GenerateCodeReplacementReport"
+	    Cell		    "GenerateMissedCodeReplacementReport"
+	    Cell		    "GenerateErtSFunction"
+	    Cell		    "CreateSILPILBlock"
+	    Cell		    "CodeExecutionProfiling"
+	    Cell		    "CodeProfilingSaveOptions"
+	    Cell		    "CodeProfilingInstrumentation"
+	    PropName		    "DisabledProps"
+	  }
+	  SystemTargetFile	  "quarc_win64.tlc"
+	  HardwareBoard		  "None"
+	  TLCOptions		  ""
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  PackageGeneratedCodeAndArtifacts off
+	  PackageName		  ""
+	  TemplateMakefile	  "quarc_default_tmf"
+	  PostCodeGenCommand	  ""
+	  Description		  "QUARC Win64 Target"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  RTWBuildHooks		  []
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  CustomSourceCode	  ""
+	  CustomHeaderCode	  ""
+	  CustomInclude		  ""
+	  CustomSource		  ""
+	  CustomLibrary		  ""
+	  CustomDefine		  ""
+	  CustomLAPACKCallback	  ""
+	  CustomFFTCallback	  ""
+	  CustomInitializer	  ""
+	  CustomTerminator	  ""
+	  Toolchain		  "Automatically locate an installed toolchain"
+	  BuildConfiguration	  "Faster Builds"
+	  CustomToolchainOptions  []
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  PortableWordSizes	  off
+	  CreateSILPILBlock	  "None"
+	  CodeExecutionProfiling  off
+	  CodeExecutionProfileVariable "executionProfile"
+	  CodeProfilingSaveOptions "SummaryOnly"
+	  CodeProfilingInstrumentation off
+	  SILDebugging		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  GenerateMissedCodeReplacementReport off
+	  RTWCompilerOptimization "off"
+	  ObjectivePriorities	  []
+	  RTWCustomCompilerOptimizations ""
+	  CheckMdlBeforeBuild	  "Off"
+	  SharedConstantsCachingThreshold 1024
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      17
+	      Version		      "1.18.0"
+	      Array {
+		Type			"Cell"
+		Dimension		28
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"IgnoreTestpoints"
+		Cell			"BlockCommentType"
+		Cell			"InsertBlockDesc"
+		Cell			"InsertPolySpaceComments"
+		Cell			"SFDataObjDesc"
+		Cell			"MATLABFcnDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InternalIdentifier"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrModelFcn"
+		Cell			"CustomSymbolStrFcnArg"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		Cell			"CustomSymbolStrUtil"
+		Cell			"CustomSymbolStrEmxType"
+		Cell			"CustomSymbolStrEmxFcn"
+		Cell			"CustomUserTokenString"
+		Cell			"ReqsInCode"
+		PropName		"DisabledProps"
+	      }
+	      Description	      ""
+	      Comment		      ""
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      CommentStyle	      "Auto"
+	      IgnoreCustomStorageClasses on
+	      IgnoreTestpoints	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      OperatorAnnotations     off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      MangleLength	      1
+	      SharedChecksumLength    8
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M_T"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrModelFcn "$R$N"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      CustomSymbolStrUtil     "$N$C"
+	      CustomSymbolStrEmxType  "emxArray_$M$N"
+	      CustomSymbolStrEmxFcn   "emx$M$N"
+	      CustomUserTokenString   ""
+	      CustomCommentsFcn	      ""
+	      DefineNamingRule	      "None"
+	      DefineNamingFcn	      ""
+	      ParamNamingRule	      "None"
+	      ParamNamingFcn	      ""
+	      SignalNamingRule	      "None"
+	      SignalNamingFcn	      ""
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      BlockCommentType	      "BlockPathComment"
+	      StateflowObjectComments on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InternalIdentifierFile  ""
+	      InternalIdentifier      "Shortened"
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	      ReservedNameArray	      []
+	    }
+	    Simulink.STFCustomTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      18
+	      Version		      "1.18.0"
+	      Array {
+		Type			"Cell"
+		Dimension		21
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"ExistingSharedCode"
+		Cell			"GenerateTestInterfaces"
+		Cell			"ModelStepFunctionPrototypeControlCompliant"
+		Cell			"GenerateAllocFcn"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		Cell			"RemoveDisableFunc"
+		Cell			"RemoveResetFunc"
+		Cell			"ConcurrentExecutionCompliant"
+		Cell			"GeneratePreprocessorConditionals"
+		Cell			"CPPClassGenCompliant"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PortableWordSizes"
+		Cell			"CombineOutputUpdateFcns"
+		PropName		"DisabledProps"
+	      }
+	      Description	      ""
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ".lib"
+	      TargetPreCompLibLocation "C:\\PROGRA~3\\QUARC\\lib\\2018a\\win64\\release"
+	      GenFloatMathFcnCalls    "NOT IN USE"
+	      TargetLangStandard      "C89/C90 (ANSI)"
+	      CodeReplacementLibrary  "None"
+	      UtilityFuncGeneration   "Auto"
+	      MultiwordTypeDef	      "System defined"
+	      MultiwordLength	      2048
+	      DynamicStringBufferSize 256
+	      GenerateFullHeader      on
+	      InferredTypesCompatibility off
+	      ExistingSharedCode      ""
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant off
+	      CompOptLevelCompliant   off
+	      ConcurrentExecutionCompliant on
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Disable all"
+	      CombineOutputUpdateFcns off
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      off
+	      MultiInstanceERTCode    off
+	      CodeInterfacePackaging  "Nonreusable function"
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      RemoveDisableFunc	      off
+	      RemoveResetFunc	      off
+	      SupportVariableSizeSignals off
+	      ParenthesesLevel	      "Nominal"
+	      CastingMode	      "Nominal"
+	      MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.GRTCustomization"
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    on
+	      AutosarCompliant	      off
+	      MDXCompliant	      off
+	      GRTInterface	      on
+	      GenerateAllocFcn	      off
+	      UseToolchainInfoCompliant	off
+	      GenerateSharedConstants on
+	      CoderGroups	      []
+	      AccessMethods	      []
+	      LookupTableObjectStructAxisOrder "1,2,3,4,..."
+	      LUTObjectStructOrderExplicitValues "Size,Breakpoints,Table"
+	      LUTObjectStructOrderEvenSpacing "Size,Breakpoints,Table"
+	      ArrayLayout	      "Column-major"
+	      ERTHeaderFileRootName   "$R$E"
+	      ERTSourceFileRootName   "$R$E"
+	      ERTDataFileRootName     "$R_data"
+	      SystemTargetFile	      "quarc_win64.tlc"
+	      DialogCategory	      0
+	      Array {
+		Type			"Handle"
+		Dimension		1
+		Simulink.GRTTargetCC {
+		  $BackupClass		  "Simulink.TargetCC"
+		  $ObjectID		  19
+		  Version		  "1.18.0"
+		  Array {
+		    Type		    "Cell"
+		    Dimension		    21
+		    Cell		    "IncludeMdlTerminateFcn"
+		    Cell		    "SuppressErrorStatus"
+		    Cell		    "ERTCustomFileBanners"
+		    Cell		    "GenerateSampleERTMain"
+		    Cell		    "ExistingSharedCode"
+		    Cell		    "GenerateTestInterfaces"
+		    Cell		    "ModelStepFunctionPrototypeControlCompliant"
+		    Cell		    "GenerateAllocFcn"
+		    Cell		    "PurelyIntegerCode"
+		    Cell		    "SupportComplex"
+		    Cell		    "SupportAbsoluteTime"
+		    Cell		    "SupportContinuousTime"
+		    Cell		    "SupportNonInlinedSFcns"
+		    Cell		    "RemoveDisableFunc"
+		    Cell		    "RemoveResetFunc"
+		    Cell		    "ConcurrentExecutionCompliant"
+		    Cell		    "GeneratePreprocessorConditionals"
+		    Cell		    "CPPClassGenCompliant"
+		    Cell		    "MultiInstanceERTCode"
+		    Cell		    "PortableWordSizes"
+		    Cell		    "CombineOutputUpdateFcns"
+		    PropName		    "DisabledProps"
+		  }
+		  Description		  ""
+		  TargetFcnLib		  "ansi_tfl_table_tmw.mat"
+		  TargetLibSuffix	  ".lib"
+		  TargetPreCompLibLocation "C:\\PROGRA~3\\QUARC\\lib\\2018a\\win64\\release"
+		  GenFloatMathFcnCalls	  "NOT IN USE"
+		  TargetLangStandard	  "C89/C90 (ANSI)"
+		  CodeReplacementLibrary  "None"
+		  UtilityFuncGeneration	  "Auto"
+		  MultiwordTypeDef	  "System defined"
+		  MultiwordLength	  2048
+		  DynamicStringBufferSize 256
+		  GenerateFullHeader	  on
+		  InferredTypesCompatibility off
+		  ExistingSharedCode	  ""
+		  GenerateSampleERTMain	  off
+		  GenerateTestInterfaces  off
+		  ModelReferenceCompliant on
+		  ParMdlRefBuildCompliant off
+		  CompOptLevelCompliant	  off
+		  ConcurrentExecutionCompliant on
+		  IncludeMdlTerminateFcn  on
+		  GeneratePreprocessorConditionals "Disable all"
+		  CombineOutputUpdateFcns off
+		  CombineSignalStateStructs off
+		  SuppressErrorStatus	  off
+		  IncludeFileDelimiter	  "Auto"
+		  ERTCustomFileBanners	  off
+		  SupportAbsoluteTime	  on
+		  LogVarNameModifier	  "rt_"
+		  MatFileLogging	  off
+		  MultiInstanceERTCode	  off
+		  CodeInterfacePackaging  "Nonreusable function"
+		  SupportNonFinite	  on
+		  SupportComplex	  on
+		  PurelyIntegerCode	  off
+		  SupportContinuousTime	  on
+		  SupportNonInlinedSFcns  on
+		  RemoveDisableFunc	  off
+		  RemoveResetFunc	  off
+		  SupportVariableSizeSignals off
+		  ParenthesesLevel	  "Nominal"
+		  CastingMode		  "Nominal"
+		  MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.GRTCustomization"
+		  ModelStepFunctionPrototypeControlCompliant off
+		  CPPClassGenCompliant	  on
+		  AutosarCompliant	  off
+		  MDXCompliant		  off
+		  GRTInterface		  on
+		  GenerateAllocFcn	  off
+		  UseToolchainInfoCompliant off
+		  GenerateSharedConstants on
+		  CoderGroups		  []
+		  AccessMethods		  []
+		  LookupTableObjectStructAxisOrder "1,2,3,4,..."
+		  LUTObjectStructOrderExplicitValues "Size,Breakpoints,Table"
+		  LUTObjectStructOrderEvenSpacing "Size,Breakpoints,Table"
+		  ArrayLayout		  "Column-major"
+		  ERTHeaderFileRootName	  "$R$E"
+		  ERTSourceFileRootName	  "$R$E"
+		  ERTDataFileRootName	  "$R_data"
+		  UseMalloc		  off
+		  ExtMode		  on
+		  ExtModeStaticAlloc	  off
+		  ExtModeTesting	  off
+		  ExtModeStaticAllocSize  1000000
+		  ExtModeTransport	  0
+		  ExtModeMexFile	  "quarc_comm"
+		  ExtModeMexArgs	  "'-w -d %d -uri %u'"
+		  ExtModeIntrfLevel	  "Level1"
+		  RTWCAPISignals	  off
+		  RTWCAPIParams		  off
+		  RTWCAPIStates		  off
+		  RTWCAPIRootIO		  off
+		  GenerateASAP2		  off
+		  MultiInstanceErrorCode  "Error"
+		}
+		PropName		"Components"
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"StopOnOverrun"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"FastSystemTimer"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"HaveStdio"
+		Value			on
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"DynamicReconfiguration"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"ShowCompilationTimes"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"Debug"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"DebugHeap"
+		Value			off
+	      }
+	      CustomProperty {
+		DataType		"slbool"
+		Name			"DownloadToTarget"
+		Value			on
+	      }
+	      CustomProperty {
+		DataType		"RTWOptions_EnumType_C__Program Files_Quanser_QUARC_quarc_targets_win64_quarc_win64_1AssertionAction"
+		EnumStrPairs {
+		  Value			  0
+		  String		  "Ignore"
+		  Value			  1
+		  String		  "Stop model with an error"
+		  Value			  2
+		  String		  "Print assertion"
+		}
+		Name			"AssertionAction"
+		Value			"Stop model with an error"
+	      }
+	      CustomProperty {
+		DataType		"int32"
+		Name			"MinimumThreadPriority"
+		Value			2
+	      }
+	      CustomProperty {
+		DataType		"int32"
+		Name			"StackSize"
+		Value			0
+	      }
+	      CustomProperty {
+		DataType		"string"
+		Name			"PermissibleCPUs"
+		Value			"[]"
+	      }
+	      CustomProperty {
+		DataType		"string"
+		Name			"ConfigurationVariables"
+		Value			""
+	      }
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	SlCovCC.ConfigComp {
+	  $ObjectID		  20
+	  Version		  "1.18.0"
+	  DisabledProps		  []
+	  Description		  "Simulink Coverage Configuration Component"
+	  Name			  "Simulink Coverage"
+	  CovEnable		  off
+	  CovScope		  "EntireSystem"
+	  CovIncludeTopModel	  on
+	  RecordCoverage	  off
+	  CovPath		  "/"
+	  CovSaveName		  "covdata"
+	  CovCompData		  ""
+	  CovMetricSettings	  "dw"
+	  CovFilter		  ""
+	  CovHTMLOptions	  ""
+	  CovNameIncrementing	  off
+	  CovHtmlReporting	  on
+	  CovForceBlockReductionOff on
+	  CovEnableCumulative	  on
+	  CovSaveCumulativeToWorkspaceVar on
+	  CovSaveSingleToWorkspaceVar on
+	  CovCumulativeVarName	  "covCumulativeData"
+	  CovCumulativeReport	  off
+	  CovSaveOutputData	  on
+	  CovOutputDir		  "slcov_output/$ModelName$"
+	  CovDataFileName	  "$ModelName$_cvdata"
+	  CovShowResultsExplorer  on
+	  CovReportOnPause	  on
+	  CovModelRefEnable	  "off"
+	  CovModelRefExcluded	  ""
+	  CovExternalEMLEnable	  off
+	  CovSFcnEnable		  on
+	  CovBoundaryAbsTol	  1e-05
+	  CovBoundaryRelTol	  0.01
+	  CovUseTimeInterval	  off
+	  CovStartTime		  0
+	  CovStopTime		  0
+	  CovMcdcMode		  "Masking"
+	}
+	PropName		"Components"
+      }
+      Name		      "QUARC Default Target Configuration"
+      ExtraOptions	      "-aBlockCommentType=\"BlockPathComment\" -aIgnoreTestpoints=0 "
+      CurrentDlgPage	      "Code Generation"
+      ConfigPrmDlgPosition    [ 344, 75, 1256, 781 ]
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    8
+  }
+  Object {
+    $PropName		    "DataTransfer"
+    $ObjectID		    21
+    $ClassName		    "Simulink.GlobalDataTransfer"
+    DefaultTransitionBetweenSyncTasks "Ensure deterministic transfer (maximum delay)"
+    DefaultTransitionBetweenAsyncTasks "Ensure data integrity only"
+    DefaultTransitionBetweenContTasks "Ensure deterministic transfer (minimum delay)"
+    DefaultExtrapolationMethodBetweenContTasks "None"
+    AutoInsertRateTranBlk   [0]
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    HideAutomaticName	    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    MarkupType		    "model"
+    UseDisplayTextAsClickCallback off
+    AnnotationType	    "note_annotation"
+    FixedHeight		    off
+    FixedWidth		    off
+    Interpreter		    "off"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  MaskDefaults {
+    SelfModifiable	    "off"
+    IconFrame		    "on"
+    IconOpaque		    "opaque"
+    RunInitForIconRedraw    "analyze"
+    IconRotate		    "none"
+    PortRotate		    "default"
+    IconUnits		    "autoscale"
+  }
+  MaskParameterDefaults {
+    Evaluate		    "on"
+    Tunable		    "on"
+    NeverSave		    "off"
+    Internal		    "off"
+    ReadOnly		    "off"
+    Enabled		    "on"
+    Visible		    "on"
+    ToolTip		    "on"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Clock
+      DisplayTime	      off
+      Decimation	      "10"
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      From
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParamDataTypeStr	      "Inherit: Same as input"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      WrapState		      off
+      WrappedStateUpperValue  "pi"
+      WrappedStateLowerValue  "-pi"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      ContinuousStateAttributes	"''"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Saturate
+      UpperLimitSource	      "Dialog"
+      UpperLimit	      "0.5"
+      LowerLimitSource	      "Dialog"
+      LowerLimit	      "-0.5"
+      LinearizeAsGain	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+    }
+    Block {
+      BlockType		      Scope
+      DefaultConfigurationName "Simulink.scopes.TimeScopeBlockCfg"
+    }
+    Block {
+      BlockType		      TransferFcn
+      Numerator		      "[1]"
+      Denominator	      "[1 2 1]"
+      AbsoluteTolerance	      "auto"
+      ContinuousStateAttributes	"''"
+      Realization	      "auto"
+    }
+  }
+  System {
+    Name		    "coupled_tanks_lqi"
+    Location		    [-8, -8, 1928, 1048]
+    Open		    on
+    PortBlocksUseCompactNotation off
+    SetDomainSpec	    off
+    DomainSpecType	    "Deduce"
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "303"
+    Block {
+      BlockType		      Constant
+      Name		      "Ajuste cero T1 (cm)"
+      SID		      "229"
+      Position		      [40, 572, 130, 598]
+      ZOrder		      -29
+      Value		      "dL1_cero"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Ajuste cero T2 (cm)"
+      SID		      "230"
+      Position		      [40, 612, 130, 638]
+      ZOrder		      -30
+      Value		      "dL2_cero"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Amplifier Gain"
+      SID		      "272"
+      Position		      [720, 625, 770, 655]
+      ZOrder		      -72
+      Gain		      "1/Kamp"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Calibracion T1 (cm)"
+      SID		      "233"
+      Position		      [200, 450, 370, 480]
+      ZOrder		      -33
+      Expr		      "Ks1*(u(1)-v1_0) + c1 + u(2)"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Calibracion T2 (cm)"
+      SID		      "234"
+      Position		      [200, 510, 370, 540]
+      ZOrder		      -34
+      Expr		      "Ks2*(u(1)-v2_0) + c2 + u(2)"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Corte rebose T1"
+      SID		      "269"
+      Position		      [740, 530, 920, 560]
+      ZOrder		      -69
+      Expr		      "u(1)*(u(2)<Lcorte)"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Entrada integral (anti-windup)"
+      SID		      "248"
+      Position		      [740, 95, 1070, 125]
+      ZOrder		      -48
+      Expr		      "(u(1)-u(2))*(abs(u(1)-u(2))<z_int)*(1-(u(3)>u(4)+dVaw)*(u(1)>u(2)))*(1-(u(3)<u(4)-dVaw)*(u(1)<u(2)))"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Fcn gob f1"
+      SID		      "217"
+      Position		      [175, 240, 305, 270]
+      ZOrder		      -17
+      Expr		      "wn*(u(1)-u(2))"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Fcn gob f2"
+      SID		      "224"
+      Position		      [175, 320, 305, 350]
+      ZOrder		      -24
+      Expr		      "wn*(u(1)-u(2))"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Fcn gob vel"
+      SID		      "209"
+      Position		      [175, 160, 305, 190]
+      ZOrder		      -9
+      Expr		      "kr*(u(1)-u(2))"
+    }
+    Block {
+      BlockType		      TransferFcn
+      Name		      "Filtro L1"
+      SID		      "238"
+      Position		      [320, 612, 380, 648]
+      ZOrder		      -38
+      Denominator	      "[tau_s 1]"
+    }
+    Block {
+      BlockType		      TransferFcn
+      Name		      "Filtro L2"
+      SID		      "241"
+      Position		      [320, 662, 380, 698]
+      ZOrder		      -41
+      Denominator	      "[tau_s 1]"
+    }
+    Block {
+      BlockType		      TransferFcn
+      Name		      "Filtro orden"
+      SID		      "257"
+      Position		      [1140, 222, 1200, 258]
+      ZOrder		      -57
+      Denominator	      "[tauv 1]"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1 (ar)"
+      SID		      "259"
+      Position		      [620, 389, 690, 411]
+      ZOrder		      -59
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1 (corte)"
+      SID		      "268"
+      Position		      [620, 544, 690, 566]
+      ZOrder		      -68
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1 (ley)"
+      SID		      "253"
+      Position		      [620, 214, 690, 236]
+      ZOrder		      -53
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1 (log)"
+      SID		      "277"
+      Position		      [1250, 94, 1320, 116]
+      ZOrder		      -77
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1 (sc)"
+      SID		      "285"
+      Position		      [1250, 324, 1320, 346]
+      ZOrder		      -85
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L1c"
+      SID		      "237"
+      Position		      [230, 619, 300, 641]
+      ZOrder		      -37
+      GotoTag		      "L1c"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2 (int)"
+      SID		      "245"
+      Position		      [620, 84, 690, 106]
+      ZOrder		      -45
+      GotoTag		      "L2"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2 (ley)"
+      SID		      "254"
+      Position		      [620, 244, 690, 266]
+      ZOrder		      -54
+      GotoTag		      "L2"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2 (log)"
+      SID		      "278"
+      Position		      [1250, 124, 1320, 146]
+      ZOrder		      -78
+      GotoTag		      "L2"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2 (sc)"
+      SID		      "286"
+      Position		      [1250, 354, 1320, 376]
+      ZOrder		      -86
+      GotoTag		      "L2"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2c"
+      SID		      "240"
+      Position		      [230, 669, 300, 691]
+      ZOrder		      -40
+      GotoTag		      "L2c"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2c (IC gob f1)"
+      SID		      "219"
+      Position		      [260, 279, 330, 301]
+      ZOrder		      -19
+      GotoTag		      "L2c"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2c (IC gob f2)"
+      SID		      "226"
+      Position		      [260, 359, 330, 381]
+      ZOrder		      -26
+      GotoTag		      "L2c"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From L2c (IC gob vel)"
+      SID		      "212"
+      Position		      [320, 199, 390, 221]
+      ZOrder		      -12
+      GotoTag		      "L2c"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From V (int)"
+      SID		      "247"
+      Position		      [620, 134, 690, 156]
+      ZOrder		      -47
+      GotoTag		      "V"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From V (log)"
+      SID		      "279"
+      Position		      [1250, 154, 1320, 176]
+      ZOrder		      -79
+      GotoTag		      "V"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From V (salida)"
+      SID		      "271"
+      Position		      [620, 629, 690, 651]
+      ZOrder		      -71
+      GotoTag		      "V"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From V (sc)"
+      SID		      "290"
+      Position		      [1250, 454, 1320, 476]
+      ZOrder		      -90
+      GotoTag		      "V"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From Var (lim)"
+      SID		      "264"
+      Position		      [620, 474, 690, 496]
+      ZOrder		      -64
+      GotoTag		      "Var"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From Vcmd (int)"
+      SID		      "246"
+      Position		      [620, 114, 690, 136]
+      ZOrder		      -46
+      GotoTag		      "Vcmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From Vcmd (lim)"
+      SID		      "263"
+      Position		      [620, 454, 690, 476]
+      ZOrder		      -63
+      GotoTag		      "Vcmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From Vcmd (log)"
+      SID		      "280"
+      Position		      [1250, 184, 1320, 206]
+      ZOrder		      -80
+      GotoTag		      "Vcmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From Vcmd (sc)"
+      SID		      "289"
+      Position		      [1250, 424, 1320, 446]
+      ZOrder		      -89
+      GotoTag		      "Vcmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From g"
+      SID		      "215"
+      Position		      [40, 234, 110, 256]
+      ZOrder		      -15
+      GotoTag		      "g"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From g (gob vel)"
+      SID		      "208"
+      Position		      [40, 174, 110, 196]
+      ZOrder		      -8
+      GotoTag		      "g"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r (gob f2)"
+      SID		      "223"
+      Position		      [40, 334, 110, 356]
+      ZOrder		      -23
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r (int)"
+      SID		      "244"
+      Position		      [620, 64, 690, 86]
+      ZOrder		      -44
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r (ley)"
+      SID		      "252"
+      Position		      [620, 194, 690, 216]
+      ZOrder		      -52
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r (log)"
+      SID		      "276"
+      Position		      [1250, 64, 1320, 86]
+      ZOrder		      -76
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r (sc)"
+      SID		      "284"
+      Position		      [1250, 294, 1320, 316]
+      ZOrder		      -84
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r1"
+      SID		      "222"
+      Position		      [40, 314, 110, 336]
+      ZOrder		      -22
+      GotoTag		      "r1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From r1 (gob f1)"
+      SID		      "216"
+      Position		      [40, 254, 110, 276]
+      ZOrder		      -16
+      GotoTag		      "r1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From rt"
+      SID		      "207"
+      Position		      [40, 154, 110, 176]
+      ZOrder		      -7
+      GotoTag		      "rt"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From xi (ley)"
+      SID		      "255"
+      Position		      [620, 264, 690, 286]
+      ZOrder		      -55
+      GotoTag		      "xi"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From xi (log)"
+      SID		      "281"
+      Position		      [1250, 214, 1320, 236]
+      ZOrder		      -81
+      GotoTag		      "xi"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From xi (sc)"
+      SID		      "292"
+      Position		      [1250, 509, 1320, 531]
+      ZOrder		      -92
+      GotoTag		      "xi"
+    }
+    Block {
+      BlockType		      Integrator
+      Name		      "Gob g"
+      SID		      "211"
+      Ports		      [2, 1]
+      Position		      [410, 157, 450, 208]
+      ZOrder		      -11
+      InitialConditionSource  "external"
+    }
+    Block {
+      BlockType		      Integrator
+      Name		      "Gob r"
+      SID		      "225"
+      Ports		      [2, 1]
+      Position		      [350, 317, 390, 368]
+      ZOrder		      -25
+      InitialConditionSource  "external"
+    }
+    Block {
+      BlockType		      Integrator
+      Name		      "Gob r1"
+      SID		      "218"
+      Ports		      [2, 1]
+      Position		      [350, 237, 390, 288]
+      ZOrder		      -18
+      InitialConditionSource  "external"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto L1"
+      SID		      "239"
+      Position		      [400, 619, 470, 641]
+      ZOrder		      -39
+      GotoTag		      "L1"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto L1c"
+      SID		      "235"
+      Position		      [400, 454, 470, 476]
+      ZOrder		      -35
+      GotoTag		      "L1c"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto L2"
+      SID		      "242"
+      Position		      [400, 669, 470, 691]
+      ZOrder		      -42
+      GotoTag		      "L2"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto L2c"
+      SID		      "236"
+      Position		      [400, 514, 470, 536]
+      ZOrder		      -36
+      GotoTag		      "L2c"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto V"
+      SID		      "270"
+      Position		      [950, 534, 1020, 556]
+      ZOrder		      -70
+      GotoTag		      "V"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto Var"
+      SID		      "261"
+      Position		      [1030, 389, 1100, 411]
+      ZOrder		      -61
+      GotoTag		      "Var"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto Vcmd"
+      SID		      "258"
+      Position		      [1220, 229, 1290, 251]
+      ZOrder		      -58
+      GotoTag		      "Vcmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto g"
+      SID		      "213"
+      Position		      [480, 169, 550, 191]
+      ZOrder		      -13
+      GotoTag		      "g"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto r"
+      SID		      "227"
+      Position		      [420, 329, 490, 351]
+      ZOrder		      -27
+      GotoTag		      "r"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto r1"
+      SID		      "220"
+      Position		      [420, 249, 490, 271]
+      ZOrder		      -20
+      GotoTag		      "r1"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto rt"
+      SID		      "205"
+      Position		      [520, 79, 590, 101]
+      ZOrder		      -5
+      GotoTag		      "rt"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto xi"
+      SID		      "250"
+      Position		      [1165, 99, 1235, 121]
+      ZOrder		      -50
+      GotoTag		      "xi"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "HIL Initialize"
+      SID		      "35"
+      Ports		      []
+      Position		      [950, 600, 1035, 675]
+      ZOrder		      -2
+      AttributesFormatString  "%<object_name> (%<board_type>-%<board_number>)"
+      LibraryVersion	      "1.1981"
+      UserDataPersistent      on
+      UserData		      "DataTag0"
+      SourceBlock	      "quarc_library/Data Acquisition/Generic/Configuration/HIL Initialize"
+      SourceType	      "HIL Initialize"
+      SourceProductName	      "QUARC Targets"
+      MultiThreadCoSim	      "auto"
+      object_name	      "HIL-1"
+      board_type	      "q2_usb"
+      board_number	      "0"
+      board_options	      "d0=digital;d1=digital;led=auto;update_rate=normal;decimation=1"
+      exclusive		      off
+      active		      off
+      hardware_clocks	      "[0]"
+      clock_modes	      "[]"
+      initial_clock_frequencies	"[]"
+      set_clock_params_at_start	off
+      set_clock_params_at_switch_in off
+      set_clock_frequencies_at_start off
+      set_clock_frequencies_at_switch_in off
+      analog_input_channels   "[0:1]"
+      analog_input_configurations "[]"
+      analog_input_maximums   "10"
+      analog_input_minimums   "-10"
+      set_analog_input_params_at_start on
+      set_analog_input_params_at_switch_in off
+      analog_output_channels  "[0:1]"
+      analog_output_maximums  "10"
+      analog_output_minimums  "-10"
+      initial_analog_outputs  "[0]"
+      final_analog_outputs    "[0]"
+      watchdog_analog_outputs "0"
+      set_analog_output_params_at_start	on
+      set_analog_output_params_at_switch_in off
+      set_analog_outputs_at_start on
+      set_analog_outputs_at_switch_in off
+      set_analog_outputs_at_terminate on
+      set_analog_outputs_at_switch_out off
+      set_analog_outputs_on_watchdog off
+      digital_input_channels  "[]"
+      digital_output_channels "[]"
+      digital_output_configuration "[]"
+      initial_digital_outputs "[1]"
+      final_digital_outputs   "[1]"
+      watchdog_digital_outputs "[1]"
+      set_digital_output_params_at_start off
+      set_digital_output_params_at_switch_in off
+      set_digital_outputs_at_start on
+      set_digital_outputs_at_switch_in off
+      set_digital_outputs_at_terminate on
+      set_digital_outputs_at_switch_out	off
+      set_digital_outputs_on_watchdog off
+      encoder_channels	      "[0:1]"
+      quadrature	      "[4]"
+      encoder_filter_frequency "[]"
+      initial_encoder_counts  "[0]"
+      set_encoder_params_at_start on
+      set_encoder_params_at_switch_in off
+      set_encoder_counts_at_start on
+      set_encoder_counts_at_switch_in off
+      pwm_channels	      "[]"
+      pwm_modes		      "[0]"
+      pwm_frequency	      "1/0.020"
+      pwm_configuration	      "[]"
+      pwm_alignment	      "[]"
+      pwm_polarity	      "[]"
+      pwm_leading_deadband    "[]"
+      pwm_trailing_deadband   "[]"
+      initial_pwm_outputs     "[0]"
+      final_pwm_outputs	      "[0]"
+      watchdog_pwm_outputs    "[0]"
+      set_pwm_params_at_start on
+      set_pwm_params_at_switch_in off
+      set_pwm_outputs_at_start on
+      set_pwm_outputs_at_switch_in off
+      set_pwm_outputs_at_terminate on
+      set_pwm_outputs_at_switch_out off
+      set_pwm_outputs_on_watchdog off
+      other_output_channels   "[]"
+      initial_other_outputs   "[]"
+      final_other_outputs     "[]"
+      watchdog_other_outputs  "[]"
+      set_other_outputs_at_start off
+      set_other_outputs_at_switch_in off
+      set_other_outputs_at_terminate off
+      set_other_outputs_at_switch_out off
+      set_other_outputs_on_watchdog off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "HIL Read Analog"
+      SID		      "50"
+      Ports		      [0, 2]
+      Position		      [40, 430, 125, 550]
+      ZOrder		      -11
+      AttributesFormatString  "(%<object_name>)"
+      LibraryVersion	      "1.1981"
+      UserDataPersistent      on
+      UserData		      "DataTag1"
+      SourceBlock	      "quarc_library/Data Acquisition/Generic/Immediate I//O/HIL Read Analog"
+      SourceType	      "HIL Read Analog"
+      SourceProductName	      "QUARC Targets"
+      MultiThreadCoSim	      "auto"
+      object_name	      "HIL-1"
+      channels		      "[0:1]"
+      sample_time	      "qc_get_step_size"
+      active		      on
+      vector_output	      off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "HIL Write Analog"
+      SID		      "36"
+      Ports		      [1]
+      Position		      [810, 610, 895, 670]
+      ZOrder		      -5
+      AttributesFormatString  "(%<object_name>)"
+      LibraryVersion	      "1.1981"
+      UserDataPersistent      on
+      UserData		      "DataTag2"
+      SourceBlock	      "quarc_library/Data Acquisition/Generic/Immediate I//O/HIL Write Analog"
+      SourceType	      "HIL Write Analog"
+      SourceProductName	      "QUARC Targets"
+      MultiThreadCoSim	      "auto"
+      object_name	      "HIL-1"
+      channels		      "0"
+      sample_time	      "-1"
+      active		      off
+      vector_input	      off
+    }
+    Block {
+      BlockType		      Integrator
+      Name		      "Integral xi"
+      SID		      "249"
+      Ports		      [1, 1]
+      Position		      [1100, 90, 1140, 130]
+      ZOrder		      -49
+      LimitOutput	      on
+      UpperSaturationLimit    "ximax"
+      LowerSaturationLimit    "-ximax"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Integral xi (cm s)"
+      SID		      "293"
+      Ports		      [1]
+      Position		      [1390, 504, 1420, 536]
+      ZOrder		      -93
+      ScopeSpecificationString "Simulink.scopes.TimeScopeBlockCfg('CurrentConfiguration', extmgr.ConfigurationSet(extm"
+      "gr.Configuration('Core','General UI',true),extmgr.Configuration('Core','Source UI',true),extmgr.Configuration('S"
+      "ources','WiredSimulink',true,'DataLoggingVariableName','sc_xi','DataLoggingSaveFormat','StructureWithTime','Data"
+      "LoggingDecimation','1','DataLoggingDecimateData',true),extmgr.Configuration('Visuals','Time Domain',true,'Serial"
+      "izedDisplays',{struct('MinYLimReal','-40','MaxYLimReal','40','YLabelReal','','MinYLimMag','0','MaxYLimMag','10',"
+      "'LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesTickColor',[0.6"
+      "86274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1 1 0.0666666666666667;0.0745098039215686 0.62"
+      "3529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745098 0.831372549019608 0.0745098039215686;0.71"
+      "7647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863],'Title','%<Sign"
+      "alLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}},'NumLines',1,'LineNames',{{'Integral xi'}},'"
+      "ShowContent',true,'Placement',1)},'DisplayPropertyDefaults',struct('MinYLimReal','-40','MaxYLimReal','40','YLabe"
+      "lReal','','MinYLimMag','0','MaxYLimMag','10','LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',f"
+      "alse,'AxesColor',[0 0 0],'AxesTickColor',[0.686274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1"
+      " 1 0.0666666666666667;0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745"
+      "098 0.831372549019608 0.0745098039215686;0.717647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.074509"
+      "8039215686 0.650980392156863],'Title','%<SignalLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}}"
+      ",'NumLines',0,'LineNames',{{[]}},'ShowContent',true,'Placement',1),'TimeRangeSamples','600','TimeRangeFrames','6"
+      "00'),extmgr.Configuration('Tools','Plot Navigation',true,'OnceAtStop',false),extmgr.Configuration('Tools','Measu"
+      "rements',true,'Version','2018a')),'Version','2018a','Location',[1454 663 1883 1003],'VisibleAtModelOpen','on')"
+      NumInputPorts	      "1"
+      Floating		      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "LOG"
+      SID		      "282"
+      Ports		      [1]
+      Position		      [1390, 134, 1420, 166]
+      ZOrder		      -82
+      ScopeSpecificationString "Simulink.scopes.TimeScopeBlockCfg('CurrentConfiguration', extmgr.ConfigurationSet(extm"
+      "gr.Configuration('Core','General UI',true),extmgr.Configuration('Core','Source UI',true),extmgr.Configuration('S"
+      "ources','WiredSimulink',true,'DataLoggingVariableName','lq_log','DataLoggingSaveFormat','StructureWithTime','Dat"
+      "aLoggingDecimation','1','DataLoggingDecimateData',true,'DataLogging',true),extmgr.Configuration('Visuals','Time "
+      "Domain',true,'SerializedDisplays',{struct('MinYLimReal','0','MaxYLimReal','30','YLabelReal','','MinYLimMag','0',"
+      "'MaxYLimMag','10','LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',false,'AxesColor',[0 0 0],'A"
+      "xesTickColor',[0.686274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1 1 0.0666666666666667;0.074"
+      "5098039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745098 0.831372549019608 0.074"
+      "5098039215686;0.717647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.0745098039215686 0.65098039215686"
+      "3],'Title','%<SignalLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}},'NumLines',6,'LineNames',{"
+      "{'Gob r','Filtro L1','Filtro L2','Corte rebose T1','Filtro orden','Integral xi'}},'ShowContent',true,'Placement'"
+      ",1)},'DisplayPropertyDefaults',struct('MinYLimReal','0','MaxYLimReal','30','YLabelReal','','MinYLimMag','0','Max"
+      "YLimMag','10','LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesT"
+      "ickColor',[0.686274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1 1 0.0666666666666667;0.0745098"
+      "039215686 0.623529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745098 0.831372549019608 0.0745098"
+      "039215686;0.717647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863],'"
+      "Title','%<SignalLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}},'NumLines',0,'LineNames',{{[]}"
+      "},'ShowContent',true,'Placement',1),'TimeRangeSamples','600','TimeRangeFrames','600'),extmgr.Configuration('Tool"
+      "s','Plot Navigation',true,'OnceAtStop',false),extmgr.Configuration('Tools','Measurements',true,'Version','2018a'"
+      ")),'Version','2018a','Location',[1014 232 1443 572],'VisibleAtModelOpen','on')"
+      NumInputPorts	      "1"
+      Floating		      off
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Ley LQI"
+      SID		      "256"
+      Position		      [740, 225, 1120, 255]
+      ZOrder		      -56
+      Expr		      "Vop + ff_lqi*Nu*(u(1)-L2op) - K1*(u(2)-L1op-ff_lqi*Nx1*(u(1)-L2op)) - K2*(u(3)-L2op-ff_lqi*(u(1)-L2"
+      "op)) - Ki*u(4)"
+    }
+    Block {
+      BlockType		      Saturate
+      Name		      "Lim vel"
+      SID		      "210"
+      Ports		      [1, 1]
+      Position		      [330, 160, 370, 190]
+      ZOrder		      -10
+      InputPortMap	      "u0"
+      UpperLimit	      "vr"
+      LowerLimit	      "-vr"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Limite anti-rebose"
+      SID		      "260"
+      Position		      [710, 385, 1010, 415]
+      ZOrder		      -60
+      Expr		      "Vdz + (a1*sqrt(u(1)*(u(1)>0)) + kg*(L1max-u(1)))/b"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux cal T1"
+      SID		      "231"
+      Ports		      [2, 1]
+      Position		      [170, 442, 175, 493]
+      ZOrder		      -31
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux cal T2"
+      SID		      "232"
+      Ports		      [2, 1]
+      Position		      [170, 502, 175, 553]
+      ZOrder		      -32
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux corte"
+      SID		      "267"
+      Ports		      [2, 1]
+      Position		      [710, 522, 715, 573]
+      ZOrder		      -67
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux gob f1"
+      SID		      "214"
+      Ports		      [2, 1]
+      Position		      [140, 232, 145, 283]
+      ZOrder		      -14
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux gob f2"
+      SID		      "221"
+      Ports		      [2, 1]
+      Position		      [140, 312, 145, 363]
+      ZOrder		      -21
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux gob vel"
+      SID		      "206"
+      Ports		      [2, 1]
+      Position		      [140, 152, 145, 203]
+      ZOrder		      -6
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux int"
+      SID		      "243"
+      Ports		      [4, 1]
+      Position		      [710, 62, 715, 163]
+      ZOrder		      -43
+      ShowName		      off
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux ley"
+      SID		      "251"
+      Ports		      [4, 1]
+      Position		      [710, 192, 715, 293]
+      ZOrder		      -51
+      ShowName		      off
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux lim"
+      SID		      "262"
+      Ports		      [2, 1]
+      Position		      [710, 452, 715, 503]
+      ZOrder		      -62
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux log"
+      SID		      "275"
+      Ports		      [6, 1]
+      Position		      [1340, 60, 1345, 240]
+      ZOrder		      -75
+      ShowName		      off
+      Inputs		      "6"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux niveles"
+      SID		      "283"
+      Ports		      [3, 1]
+      Position		      [1340, 290, 1345, 380]
+      ZOrder		      -83
+      ShowName		      off
+      Inputs		      "3"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux ref"
+      SID		      "203"
+      Ports		      [2, 1]
+      Position		      [150, 55, 155, 130]
+      ZOrder		      -3
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux tension"
+      SID		      "288"
+      Ports		      [2, 1]
+      Position		      [1340, 420, 1345, 480]
+      ZOrder		      -88
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Niveles r L1 L2 (cm)"
+      SID		      "287"
+      Ports		      [1]
+      Position		      [1390, 319, 1420, 351]
+      ZOrder		      -87
+      ScopeSpecificationString "Simulink.scopes.TimeScopeBlockCfg('CurrentConfiguration', extmgr.ConfigurationSet(extm"
+      "gr.Configuration('Core','General UI',true),extmgr.Configuration('Core','Source UI',true),extmgr.Configuration('S"
+      "ources','WiredSimulink',true,'DataLoggingVariableName','sc_niveles','DataLoggingSaveFormat','StructureWithTime',"
+      "'DataLoggingDecimation','1','DataLoggingDecimateData',true),extmgr.Configuration('Visuals','Time Domain',true,'S"
+      "erializedDisplays',{struct('MinYLimReal','0','MaxYLimReal','30','YLabelReal','','MinYLimMag','0','MaxYLimMag','1"
+      "0','LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesTickColor',["
+      "0.686274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1 1 0.0666666666666667;0.0745098039215686 0"
+      ".623529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745098 0.831372549019608 0.0745098039215686;0"
+      ".717647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863],'Title','%<S"
+      "ignalLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}},'NumLines',3,'LineNames',{{'Gob r','Filtr"
+      "o L1','Filtro L2'}},'ShowContent',true,'Placement',1)},'DisplayPropertyDefaults',struct('MinYLimReal','0','MaxYL"
+      "imReal','30','YLabelReal','','MinYLimMag','0','MaxYLimMag','10','LegendVisibility','Off','XGrid',true,'YGrid',tr"
+      "ue,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesTickColor',[0.686274509803922 0.686274509803922 0.6862745098039"
+      "22],'ColorOrder',[1 1 0.0666666666666667;0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.1607843137"
+      "2549;0.392156862745098 0.831372549019608 0.0745098039215686;0.717647058823529 0.274509803921569 1;0.058823529411"
+      "7647 1 1;1 0.0745098039215686 0.650980392156863],'Title','%<SignalLabel>','LinePropertiesCache',{{}},'UserDefine"
+      "dChannelNames',{{}},'NumLines',0,'LineNames',{{[]}},'ShowContent',true,'Placement',1),'TimeRangeSamples','600','"
+      "TimeRangeFrames','600'),extmgr.Configuration('Tools','Plot Navigation',true,'OnceAtStop',false),extmgr.Configura"
+      "tion('Tools','Measurements',true,'Version','2018a')),'Version','2018a','Location',[1013 663 1442 1003],'VisibleA"
+      "tModelOpen','on')"
+      NumInputPorts	      "1"
+      Floating		      off
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Programa r"
+      SID		      "204"
+      Position		      [190, 75, 490, 105]
+      ZOrder		      -4
+      Expr		      "r0 + dr1*(u(1)>=t1) + dr2*(u(1)>=t2) + dr3*(u(1)>=t3) + u(2)"
+    }
+    Block {
+      BlockType		      Clock
+      Name		      "Reloj"
+      SID		      "201"
+      Position		      [40, 55, 70, 85]
+      ZOrder		      -1
+    }
+    Block {
+      BlockType		      Saturate
+      Name		      "Sat 0-12 V"
+      SID		      "266"
+      Ports		      [1, 1]
+      Position		      [950, 460, 990, 490]
+      ZOrder		      -66
+      InputPortMap	      "u0"
+      UpperLimit	      "Vmax"
+      LowerLimit	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Tension Vcmd V (V)"
+      SID		      "291"
+      Ports		      [1]
+      Position		      [1390, 434, 1420, 466]
+      ZOrder		      -91
+      ScopeSpecificationString "Simulink.scopes.TimeScopeBlockCfg('CurrentConfiguration', extmgr.ConfigurationSet(extm"
+      "gr.Configuration('Core','General UI',true),extmgr.Configuration('Core','Source UI',true),extmgr.Configuration('S"
+      "ources','WiredSimulink',true,'DataLoggingVariableName','sc_tension','DataLoggingSaveFormat','StructureWithTime',"
+      "'DataLoggingDecimation','1','DataLoggingDecimateData',true),extmgr.Configuration('Visuals','Time Domain',true,'S"
+      "erializedDisplays',{struct('MinYLimReal','0','MaxYLimReal','12','YLabelReal','','MinYLimMag','0','MaxYLimMag','1"
+      "0','LegendVisibility','Off','XGrid',true,'YGrid',true,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesTickColor',["
+      "0.686274509803922 0.686274509803922 0.686274509803922],'ColorOrder',[1 1 0.0666666666666667;0.0745098039215686 0"
+      ".623529411764706 1;1 0.411764705882353 0.16078431372549;0.392156862745098 0.831372549019608 0.0745098039215686;0"
+      ".717647058823529 0.274509803921569 1;0.0588235294117647 1 1;1 0.0745098039215686 0.650980392156863],'Title','%<S"
+      "ignalLabel>','LinePropertiesCache',{{}},'UserDefinedChannelNames',{{}},'NumLines',2,'LineNames',{{'Filtro orden'"
+      ",'Corte rebose T1'}},'ShowContent',true,'Placement',1)},'DisplayPropertyDefaults',struct('MinYLimReal','0','MaxY"
+      "LimReal','12','YLabelReal','','MinYLimMag','0','MaxYLimMag','10','LegendVisibility','Off','XGrid',true,'YGrid',t"
+      "rue,'PlotMagPhase',false,'AxesColor',[0 0 0],'AxesTickColor',[0.686274509803922 0.686274509803922 0.686274509803"
+      "922],'ColorOrder',[1 1 0.0666666666666667;0.0745098039215686 0.623529411764706 1;1 0.411764705882353 0.160784313"
+      "72549;0.392156862745098 0.831372549019608 0.0745098039215686;0.717647058823529 0.274509803921569 1;0.05882352941"
+      "17647 1 1;1 0.0745098039215686 0.650980392156863],'Title','%<SignalLabel>','LinePropertiesCache',{{}},'UserDefin"
+      "edChannelNames',{{}},'NumLines',0,'LineNames',{{[]}},'ShowContent',true,'Placement',1),'TimeRangeSamples','600',"
+      "'TimeRangeFrames','600'),extmgr.Configuration('Tools','Plot Navigation',true,'OnceAtStop',false),extmgr.Configur"
+      "ation('Tools','Measurements',true,'Version','2018a')),'Version','2018a','Location',[1454 229 1883 569],'VisibleA"
+      "tModelOpen','on')"
+      NumInputPorts	      "1"
+      Floating		      off
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "min(Vcmd, Var)"
+      SID		      "265"
+      Position		      [740, 460, 920, 490]
+      ZOrder		      -65
+      Expr		      "u(1)*(u(1)<=u(2)) + u(2)*(u(1)>u(2))"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "r manual (cm)"
+      SID		      "202"
+      Position		      [20, 100, 110, 130]
+      ZOrder		      -2
+      Value		      "r_manual"
+    }
+    Line {
+      ZOrder		      1
+      SrcBlock		      "Reloj"
+      SrcPort		      1
+      DstBlock		      "Mux ref"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      2
+      SrcBlock		      "r manual (cm)"
+      SrcPort		      1
+      DstBlock		      "Mux ref"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      3
+      SrcBlock		      "Mux ref"
+      SrcPort		      1
+      DstBlock		      "Programa r"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      4
+      SrcBlock		      "Programa r"
+      SrcPort		      1
+      DstBlock		      "Goto rt"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      5
+      SrcBlock		      "From rt"
+      SrcPort		      1
+      DstBlock		      "Mux gob vel"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      6
+      SrcBlock		      "From g (gob vel)"
+      SrcPort		      1
+      DstBlock		      "Mux gob vel"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      7
+      SrcBlock		      "Mux gob vel"
+      SrcPort		      1
+      DstBlock		      "Fcn gob vel"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      8
+      SrcBlock		      "Fcn gob vel"
+      SrcPort		      1
+      DstBlock		      "Lim vel"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      9
+      SrcBlock		      "Lim vel"
+      SrcPort		      1
+      DstBlock		      "Gob g"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      10
+      SrcBlock		      "From L2c (IC gob vel)"
+      SrcPort		      1
+      DstBlock		      "Gob g"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      11
+      SrcBlock		      "Gob g"
+      SrcPort		      1
+      DstBlock		      "Goto g"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      12
+      SrcBlock		      "From g"
+      SrcPort		      1
+      DstBlock		      "Mux gob f1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      13
+      SrcBlock		      "From r1 (gob f1)"
+      SrcPort		      1
+      DstBlock		      "Mux gob f1"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      14
+      SrcBlock		      "Mux gob f1"
+      SrcPort		      1
+      DstBlock		      "Fcn gob f1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      15
+      SrcBlock		      "Fcn gob f1"
+      SrcPort		      1
+      DstBlock		      "Gob r1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      16
+      SrcBlock		      "From L2c (IC gob f1)"
+      SrcPort		      1
+      DstBlock		      "Gob r1"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      17
+      SrcBlock		      "Gob r1"
+      SrcPort		      1
+      DstBlock		      "Goto r1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      18
+      SrcBlock		      "From r1"
+      SrcPort		      1
+      DstBlock		      "Mux gob f2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      19
+      SrcBlock		      "From r (gob f2)"
+      SrcPort		      1
+      DstBlock		      "Mux gob f2"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      20
+      SrcBlock		      "Mux gob f2"
+      SrcPort		      1
+      DstBlock		      "Fcn gob f2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      21
+      SrcBlock		      "Fcn gob f2"
+      SrcPort		      1
+      DstBlock		      "Gob r"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      22
+      SrcBlock		      "From L2c (IC gob f2)"
+      SrcPort		      1
+      DstBlock		      "Gob r"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      23
+      SrcBlock		      "Gob r"
+      SrcPort		      1
+      DstBlock		      "Goto r"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      24
+      SrcBlock		      "HIL Read Analog"
+      SrcPort		      1
+      DstBlock		      "Mux cal T1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      25
+      SrcBlock		      "Ajuste cero T1 (cm)"
+      SrcPort		      1
+      DstBlock		      "Mux cal T1"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      26
+      SrcBlock		      "HIL Read Analog"
+      SrcPort		      2
+      DstBlock		      "Mux cal T2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      27
+      SrcBlock		      "Ajuste cero T2 (cm)"
+      SrcPort		      1
+      DstBlock		      "Mux cal T2"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      28
+      SrcBlock		      "Mux cal T1"
+      SrcPort		      1
+      DstBlock		      "Calibracion T1 (cm)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      29
+      SrcBlock		      "Mux cal T2"
+      SrcPort		      1
+      DstBlock		      "Calibracion T2 (cm)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      30
+      SrcBlock		      "Calibracion T1 (cm)"
+      SrcPort		      1
+      DstBlock		      "Goto L1c"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      31
+      SrcBlock		      "Calibracion T2 (cm)"
+      SrcPort		      1
+      DstBlock		      "Goto L2c"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      32
+      SrcBlock		      "From L1c"
+      SrcPort		      1
+      DstBlock		      "Filtro L1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      33
+      SrcBlock		      "Filtro L1"
+      SrcPort		      1
+      DstBlock		      "Goto L1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      34
+      SrcBlock		      "From L2c"
+      SrcPort		      1
+      DstBlock		      "Filtro L2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      35
+      SrcBlock		      "Filtro L2"
+      SrcPort		      1
+      DstBlock		      "Goto L2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      36
+      SrcBlock		      "From r (int)"
+      SrcPort		      1
+      DstBlock		      "Mux int"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      37
+      SrcBlock		      "From L2 (int)"
+      SrcPort		      1
+      DstBlock		      "Mux int"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      38
+      SrcBlock		      "From Vcmd (int)"
+      SrcPort		      1
+      DstBlock		      "Mux int"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      39
+      SrcBlock		      "From V (int)"
+      SrcPort		      1
+      DstBlock		      "Mux int"
+      DstPort		      4
+    }
+    Line {
+      ZOrder		      40
+      SrcBlock		      "Mux int"
+      SrcPort		      1
+      DstBlock		      "Entrada integral (anti-windup)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      41
+      SrcBlock		      "Entrada integral (anti-windup)"
+      SrcPort		      1
+      DstBlock		      "Integral xi"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      42
+      SrcBlock		      "Integral xi"
+      SrcPort		      1
+      DstBlock		      "Goto xi"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      43
+      SrcBlock		      "From r (ley)"
+      SrcPort		      1
+      DstBlock		      "Mux ley"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      44
+      SrcBlock		      "From L1 (ley)"
+      SrcPort		      1
+      DstBlock		      "Mux ley"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      45
+      SrcBlock		      "From L2 (ley)"
+      SrcPort		      1
+      DstBlock		      "Mux ley"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      46
+      SrcBlock		      "From xi (ley)"
+      SrcPort		      1
+      DstBlock		      "Mux ley"
+      DstPort		      4
+    }
+    Line {
+      ZOrder		      47
+      SrcBlock		      "Mux ley"
+      SrcPort		      1
+      DstBlock		      "Ley LQI"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      48
+      SrcBlock		      "Ley LQI"
+      SrcPort		      1
+      DstBlock		      "Filtro orden"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      49
+      SrcBlock		      "Filtro orden"
+      SrcPort		      1
+      DstBlock		      "Goto Vcmd"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      50
+      SrcBlock		      "From L1 (ar)"
+      SrcPort		      1
+      DstBlock		      "Limite anti-rebose"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      51
+      SrcBlock		      "Limite anti-rebose"
+      SrcPort		      1
+      DstBlock		      "Goto Var"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      52
+      SrcBlock		      "From Vcmd (lim)"
+      SrcPort		      1
+      DstBlock		      "Mux lim"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      53
+      SrcBlock		      "From Var (lim)"
+      SrcPort		      1
+      DstBlock		      "Mux lim"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      54
+      SrcBlock		      "Mux lim"
+      SrcPort		      1
+      DstBlock		      "min(Vcmd, Var)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      55
+      SrcBlock		      "min(Vcmd, Var)"
+      SrcPort		      1
+      DstBlock		      "Sat 0-12 V"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      56
+      SrcBlock		      "From L1 (corte)"
+      SrcPort		      1
+      DstBlock		      "Mux corte"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      57
+      SrcBlock		      "Sat 0-12 V"
+      SrcPort		      1
+      DstBlock		      "Mux corte"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      58
+      SrcBlock		      "Mux corte"
+      SrcPort		      1
+      DstBlock		      "Corte rebose T1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      59
+      SrcBlock		      "Corte rebose T1"
+      SrcPort		      1
+      DstBlock		      "Goto V"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      60
+      SrcBlock		      "From V (salida)"
+      SrcPort		      1
+      DstBlock		      "Amplifier Gain"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      61
+      SrcBlock		      "Amplifier Gain"
+      SrcPort		      1
+      DstBlock		      "HIL Write Analog"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      62
+      SrcBlock		      "From r (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      63
+      SrcBlock		      "From L1 (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      64
+      SrcBlock		      "From L2 (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      65
+      SrcBlock		      "From V (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      4
+    }
+    Line {
+      ZOrder		      66
+      SrcBlock		      "From Vcmd (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      5
+    }
+    Line {
+      ZOrder		      67
+      SrcBlock		      "From xi (log)"
+      SrcPort		      1
+      DstBlock		      "Mux log"
+      DstPort		      6
+    }
+    Line {
+      ZOrder		      68
+      SrcBlock		      "Mux log"
+      SrcPort		      1
+      DstBlock		      "LOG"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      69
+      SrcBlock		      "From r (sc)"
+      SrcPort		      1
+      DstBlock		      "Mux niveles"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      70
+      SrcBlock		      "From L1 (sc)"
+      SrcPort		      1
+      DstBlock		      "Mux niveles"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      71
+      SrcBlock		      "From L2 (sc)"
+      SrcPort		      1
+      DstBlock		      "Mux niveles"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      72
+      SrcBlock		      "Mux niveles"
+      SrcPort		      1
+      DstBlock		      "Niveles r L1 L2 (cm)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      73
+      SrcBlock		      "From Vcmd (sc)"
+      SrcPort		      1
+      DstBlock		      "Mux tension"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      74
+      SrcBlock		      "From V (sc)"
+      SrcPort		      1
+      DstBlock		      "Mux tension"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      75
+      SrcBlock		      "Mux tension"
+      SrcPort		      1
+      DstBlock		      "Tension Vcmd V (V)"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      76
+      SrcBlock		      "From xi (sc)"
+      SrcPort		      1
+      DstBlock		      "Integral xi (cm s)"
+      DstPort		      1
+    }
+    Annotation {
+      SID		      "294"
+      Name		      "LQI - modelo identificado (TIF Grupo B, UNSA)\nu = Vop + Nu dr - K1(L1 - L1op - Nx1 dr) - K2(L2 - r"
+      ") - Ki xi,   xi = int(r - L2) dt   [parametros_lqi.m]\nIntegral con anti-windup: solo si |e| < z_int y se congel"
+      "a si V esta limitada en el sentido de e\n1 Referencia + gobernador | 2 Medicion | 3 Integral + ley LQI | 4 Limit"
+      "es | 5 Salida | 6 Registro LOG -> lq_log\nCambios: editar parametros_lqi.m -> ejecutarlo -> Ctrl+B.  Al terminar"
+      ": guardar_corrida(nombre, notas)"
+      Position		      [40, 700, 521, 762]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -1
+    }
+    Annotation {
+      SID		      "295"
+      Name		      "1 REFERENCIA Y GOBERNADOR"
+      Position		      [40, 15, 200, 29]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "296"
+      Name		      "2 MEDICION"
+      Position		      [40, 400, 101, 414]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "297"
+      Name		      "3 LEY DE CONTROL LQI"
+      Position		      [620, 15, 735, 29]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "298"
+      Name		      "4 LIMITES"
+      Position		      [620, 370, 670, 384]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "299"
+      Name		      "5 SALIDA"
+      Position		      [620, 600, 666, 614]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "300"
+      Name		      "6 REGISTRO"
+      Position		      [1250, 15, 1313, 29]
+      InternalMargins	      [0, 0, 0, 0]
+      HorizontalAlignment     "left"
+      ZOrder		      -2
+      FontWeight	      "bold"
+    }
+  }
+}
+MatData {
+  NumRecords		  3
+  DataRecord {
+    Tag			    DataTag0
+    Data		    "  %)30     .    &*(   8    (     @         %    \"     $    !     0         %  0 $0    $   !W    :7-?=6"
+    "YI<75E          !O;&1?8FQO8VL          &]L9%]N86UE            :7-?;6]D96Q?8VQO<VEN9P!I<U]D96QE=&5D         '-E='1I"
+    ";F=S            ;V)J96-T7VYA;64         #@   #     &    \"     D\"        !0    @    !     0    $          @ !  $ "
+    "   .    .     8    (    !@         %    \"     $    !     0         )    \"          @ 11 #@   #@    &    \"     0"
+    "         !0    @    !    !0    $         $     4   !(24PM,0    X    P    !@    @    ) @        4    (     0    $  "
+    "  !          (  0      #@   #     &    \"     D\"        !0    @    !     0    $          @ !       .    >)X   8  "
+    "  (     @         %    \"     $    !     0         %  0 #P    $   !:    ;VQD7V)O87)D7W1Y<&4 <3@                 ;F"
+    "E?<&-I95\\V,C4Q    <3A?=7-B            <7!I9               <3)?=7-B                    #@   #@    &    \"     0   "
+    "      !0    @    !    !@    $         $     8   !Q,E]U<V(   X   \"('@  !@    @    \"          4    (     0    $   "
+    " !          4 !  L     0   +@,  !I9&5N=&EF:65R                                             &]P=&EO;G,             "
+    "                                    97AC;'5S:79E                                              !C;&]C:W,           "
+    "                                       &-L;V-K7VUO9&5S                                            8VQO8VM?<V5T7W!A"
+    "<F%M<U]A=%]M;V1E;%]S=&%R=                 !C;&]C:U]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E;            &%N86QO9U]I;G"
+    "!U=%]C:&%N;F5L<P                              86YA;&]G7VEN<'5T7VUA>&EM=6US                              !A;F%L;V=?"
+    ":6YP=71?;6EN:6UU;7,                              &%N86QO9U]I;G!U=%]S971?<&%R86US7V%T7VUO9&5L7W-T87)T        86YA;&"
+    "]G7VEN<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L  !A;F%L;V=?;W5T<'5T7V-H86YN96QS                             &%N"
+    "86QO9U]O=71P=71?;6%X:6UU;7,                             86YA;&]G7V]U='!U=%]M:6YI;75M<P                            "
+    "!A;F%L;V=?;W5T<'5T7VEN:71I86P                              &%N86QO9U]O=71P=71?9FEN86P                             "
+    "    86YA;&]G7V]U='!U=%]W871C:&1O9P                            !A;F%L;V=?;W5T<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G"
+    "0      &%N86QO9U]O=71P=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P 86YA;&]G7V]U='!U=%]S971?871?;6]D96Q?<W1A<G0     "
+    "          !A;F%L;V=?;W5T<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P          &%N86QO9U]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F"
+    "%T:6]N        86YA;&]G7V]U='!U=%]S971?<W=I=&-H:6YG7V9R;VU?;6]D96P       !A;F%L;V=?;W5T<'5T7W-E=%]O;E]W871C:&1O9P  "
+    "                 &1I9VET86Q?:6YP=71?8VAA;FYE;',                             9&EG:71A;%]O=71P=71?8VAA;FYE;',       "
+    "                    !D:6=I=&%L7V]U='!U=%]C;VYF:6=U<F%T:6]N                     &1I9VET86Q?;W5T<'5T7VEN:71I86P     "
+    "                        9&EG:71A;%]O=71P=71?9FEN86P                               !D:6=I=&%L7V]U='!U=%]W871C:&1O9P"
+    "                           &1I9VET86Q?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=               9&EG:71A;%]O=71P=71?<V5T7W-W"
+    ":71C:&EN9U]T;U]M;V1E;         !D:6=I=&%L7V]U='!U=%]S971?871?;6]D96Q?=&5R;6EN871I;VX      &1I9VET86Q?;W5T<'5T7W-E=%"
+    "]S=VET8VAI;F=?9G)O;5]M;V1E;       9&EG:71A;%]O=71P=71?<V5T7V]N7W=A=&-H9&]G                  !E;F-O9&5R7VEN<'5T7V-H"
+    "86YN96QS                             &5N8V]D97)?:6YP=71?<75A9')A='5R90                          96YC;V1E<E]I;G!U=%"
+    "]F<F5Q=65N8WD                           !E;F-O9&5R7VEN<'5T7VEN:71I86P                              &5N8V]D97)?:6YP"
+    "=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=       96YC;V1E<E]I;G!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E; !E;F-O9&5R7V"
+    "EN<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                &5N8V]D97)?:6YP=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;           <'=M7V]U"
+    "='!U=%]C:&%N;F5L<P                                !P=VU?;W5T<'5T7VUO9&5S                                     '!W;5"
+    "]O=71P=71?9G)E<75E;F-Y                                <'=M7V]U='!U=%]C;VYF:6=U<F%T:6]N                          !P"
+    "=VU?;W5T<'5T7V%L:6=N;65N=                                '!W;5]O=71P=71?<&]L87)I='D                               "
+    "  <'=M7V]U='!U=%]L96%D:6YG7V1E861B86YD                      !P=VU?;W5T<'5T7W1R86EL:6YG7V1E861B86YD                "
+    "     '!W;5]O=71P=71?:6YI=&EA;                                   <'=M7V]U='!U=%]F:6YA;                             "
+    "        !P=VU?;W5T<'5T7W=A=&-H9&]G                                 '!W;5]O=71P=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R"
+    "=           <'=M7V]U='!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E;     !P=VU?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=     "
+    "               '!W;5]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;               <'=M7V]U='!U=%]S971?871?;6]D96Q?=&5R;6EN"
+    "871I;VX           !P=VU?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;            '!W;5]O=71P=71?<V5T7V]N7W=A=&-H9&]G  "
+    "                      ;W1H97)?;W5T<'5T7V-H86YN96QS                              !O=&AE<E]O=71P=71?:6YI=&EA;       "
+    "                         &]T:&5R7V]U='!U=%]F:6YA;                                   ;W1H97)?;W5T<'5T7W=A=&-H9&]G  "
+    "                            !O=&AE<E]O=71P=71?<V5T7V%T7VUO9&5L7W-T87)T                 &]T:&5R7V]U='!U=%]S971?<W=I"
+    "=&-H:6YG7W1O7VUO9&5L            ;W1H97)?;W5T<'5T7W-E=%]A=%]M;V1E;%]T97)M:6YA=&EO;@        !O=&AE<E]O=71P=71?<V5T7W"
+    "-W:71C:&EN9U]F<F]M7VUO9&5L         &]T:&5R7V]U='!U=%]S971?;VY?=V%T8VAD;V<                     :6YI=&EA;%]C;&]C:U]F"
+    "<F5Q=65N8VEE<P                        !C;&]C:U]S971?871?;6]D96Q?<W1A<G0                          &-L;V-K7W-E=%]S=V"
+    "ET8VAI;F=?=&]?;6]D96P                     #@   #     &    \"     0         !0    @    !     0    $         $  ! # "
+    "    .    ,     8    (    !          %    \"                0         0          X    X    !@    @    &          4 "
+    "   (     0    $    !          D    (               .    .     8    (    !          %    \"     $    %     0       "
+    "  0    !0   %LP.C%=    #@   #@    &    \"     0         !0    @    !    !0    $         $     4   !;,\" P70    X  "
+    "  X    !@    @    &          4    (     0    $    !          D    (            \\#\\.    .     8    (    !@       "
+    "  %    \"     $    !     0         )    \"               #@   #@    &    \"     0         !0    @    !    !0    $ "
+    "        $     4   !;,#HW70    X    P    !@    @    $          4    (     0    (    !         !   @ Q,   #@   #    "
+    " &    \"     0         !0    @    !     P    $         $  # \"TQ,  .    .     8    (    !@         %    \"     $  "
+    "  !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @ "
+    "              X    X    !@    @    $          4    (     0    4    !         !     %    6S Z-UT    .    ,     8   "
+    " (    !          %    \"     $    $     0         0  0 6S$P70X    X    !@    @    $          4    (     0    4    "
+    "!         !     %    6RTQ,%T    .    ,     8    (    !          %    \"     $    #     0         0  , 6S!=  X    P"
+    "    !@    @    $          4    (     0    ,    !         !   P!;,%T #@   #     &    \"     0         !0    @    ! "
+    "    0    $         $  ! #     .    .     8    (    !@         %    \"     $    !     0         )    \"            "
+    "/ _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    & "
+    "         4    (     0    $    !          D    (            \\#\\.    .     8    (    !@         %    \"     $    !"
+    "     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @    "
+    "       #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    .     8    ( "
+    "   !@         %    \"     $    !     0         )    \"               #@   #     &    \"     0         !0    @    !"
+    "     @    $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    "
+    "P    !@    @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !"
+    "     P    $         $  # %LQ70 .    ,     8    (    !          %    \"     $    #     0         0  , 6S%=  X    P "
+    "   !@    @    $          4    (     0    ,    !         !   P!;,ET #@   #@    &    \"     8         !0    @    !  "
+    "   0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    (   "
+    "            .    .     8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@    &   "
+    " \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    &          4    (   "
+    "  0    $    !          D    (               .    .     8    (    !          %    \"     $    %     0         0    "
+    "!0   %LP.C==    #@   #     &    \"     0         !0    @    !     P    $         $  # %LT70 .    0     8    (    !"
+    "          %    \"     $    ,     0         0    #    \"@Q+S$R,&4M.2DO,0     .    ,     8    (    !          %    \""
+    "     $    #     0         0  , 6S!=  X    X    !@    @    &          4    (     0    $    !          D    (       "
+    "     \\#\\.    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \""
+    "     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0"
+    "    $    !          D    (               .    ,     8    (    !          %    \"     $    \"     0         0  ( 6U"
+    "T   X    P    !@    @    $          4    (     0    ,    !         !   P!;,%T #@   $     &    \"     0         !0 "
+    "   @    !    #@    $         $     X    H,2\\V,&4M.2DO,3 R-   #@   #     &    \"     0         !0    @    !     @ "
+    "   $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@"
+    "    @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     @ "
+    "   $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@"
+    "    @    $          4    (     0    ,    !         !   P!;,%T #@   #     &    \"     0         !0    @    !     P "
+    "   $         $  # %LP70 .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    X    !@ "
+    "   @    &          4    (     0    $    !          D    (            \\#\\.    .     8    (    !@         %    \" "
+    "    $    !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \""
+    "0    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    .  "
+    "   8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@    &    \"     8         !0"
+    "    @    !     0    $         \"0    @               X    X    !@    @    &          4    (     0    $    !       "
+    "   D    (               .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@ "
+    "   @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     @  "
+    "  $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    X    !@ "
+    "   @    &          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"   "
+    "  $    !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0 "
+    "   @               X    X    !@    @    &          4    (     0    $    !          D    (               .    .    "
+    " 8    (    !@         %    \"     $    !     0         )    \"               #@   #     &    \"     0         !0  "
+    "  @    !     @    $         $  \" %M=   .    .     8    (    !@         %    \"     $    !     0         )    \"  "
+    "             #@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    H'0  !@ "
+    "   @    \"          4    (     0    $    !          4 !  L     0   #0,  !I9&5N=&EF:65R                            "
+    "                 &]P=&EO;G,                                                 97AC;'5S:79E                          "
+    "                    !C;&]C:W,                                                  &-L;V-K7VUO9&5S                    "
+    "                        8VQO8VM?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=                 !C;&]C:U]S971?<&%R86US7W-W:71C:&"
+    "EN9U]T;U]M;V1E;            &%N86QO9U]I;G!U=%]C:&%N;F5L<P                              86YA;&]G7VEN<'5T7VUA>&EM=6US"
+    "                              !A;F%L;V=?:6YP=71?;6EN:6UU;7,                              &%N86QO9U]I;G!U=%]S971?<&"
+    "%R86US7V%T7VUO9&5L7W-T87)T        86YA;&]G7VEN<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L  !A;F%L;V=?;W5T<'5T7V-H"
+    "86YN96QS                             &%N86QO9U]O=71P=71?;6%X:6UU;7,                             86YA;&]G7V]U='!U=%"
+    "]M:6YI;75M<P                            !A;F%L;V=?;W5T<'5T7VEN:71I86P                              &%N86QO9U]O=71P"
+    "=71?9FEN86P                                 86YA;&]G7V]U='!U=%]W871C:&1O9P                            !A;F%L;V=?;W"
+    "5T<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0      &%N86QO9U]O=71P=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P 86YA;&]G"
+    "7V]U='!U=%]S971?871?;6]D96Q?<W1A<G0               !A;F%L;V=?;W5T<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P          &%N86"
+    "QO9U]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F%T:6]N        86YA;&]G7V]U='!U=%]S971?<W=I=&-H:6YG7V9R;VU?;6]D96P       !A"
+    ";F%L;V=?;W5T<'5T7W-E=%]O;E]W871C:&1O9P                   &1I9VET86Q?:6YP=71?8VAA;FYE;',                           "
+    "  9&EG:71A;%]O=71P=71?8VAA;FYE;',                           !D:6=I=&%L7V]U='!U=%]C;VYF:6=U<F%T:6]N                "
+    "     &1I9VET86Q?;W5T<'5T7VEN:71I86P                             9&EG:71A;%]O=71P=71?9FEN86P                       "
+    "        !D:6=I=&%L7V]U='!U=%]W871C:&1O9P                           &1I9VET86Q?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=   "
+    "            9&EG:71A;%]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;         !D:6=I=&%L7V]U='!U=%]S971?871?;6]D96Q?=&5R;6"
+    "EN871I;VX      &1I9VET86Q?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;       9&EG:71A;%]O=71P=71?<V5T7V]N7W=A=&-H9&]G"
+    "                  !E;F-O9&5R7VEN<'5T7V-H86YN96QS                             &5N8V]D97)?:6YP=71?<75A9')A='5R90    "
+    "                      96YC;V1E<E]I;G!U=%]F<F5Q=65N8WD                           !E;F-O9&5R7VEN<'5T7VEN:71I86P     "
+    "                         &5N8V]D97)?:6YP=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=       96YC;V1E<E]I;G!U=%]S971?<&%R86"
+    "US7W-W:71C:&EN9U]T;U]M;V1E; !E;F-O9&5R7VEN<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                &5N8V]D97)?:6YP=71?<V5T7W-W"
+    ":71C:&EN9U]T;U]M;V1E;           <'=M7V]U='!U=%]C:&%N;F5L<P                                !P=VU?;W5T<'5T7VUO9&5S  "
+    "                                   '!W;5]O=71P=71?9G)E<75E;F-Y                                <'=M7V]U='!U=%]C;VYF"
+    ":6=U<F%T:6]N                          !P=VU?;W5T<'5T7V%L:6=N;65N=                                '!W;5]O=71P=71?<&"
+    "]L87)I='D                                 <'=M7V]U='!U=%]L96%D:6YG7V1E861B86YD                      !P=VU?;W5T<'5T"
+    "7W1R86EL:6YG7V1E861B86YD                     '!W;5]O=71P=71?:6YI=&EA;                                   <'=M7V]U='"
+    "!U=%]F:6YA;                                     !P=VU?;W5T<'5T7W=A=&-H9&]G                                 '!W;5]O"
+    "=71P=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=           <'=M7V]U='!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E;     !P=V"
+    "U?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                    '!W;5]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;               "
+    "<'=M7V]U='!U=%]S971?871?;6]D96Q?=&5R;6EN871I;VX           !P=VU?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;         "
+    "   '!W;5]O=71P=71?<V5T7V]N7W=A=&-H9&]G                        ;W1H97)?;W5T<'5T7V-H86YN96QS                        "
+    "      !O=&AE<E]O=71P=71?:6YI=&EA;                                &]T:&5R7V]U='!U=%]F:6YA;                         "
+    "          ;W1H97)?;W5T<'5T7W=A=&-H9&]G                              !O=&AE<E]O=71P=71?<V5T7V%T7VUO9&5L7W-T87)T    "
+    "             &]T:&5R7V]U='!U=%]S971?<W=I=&-H:6YG7W1O7VUO9&5L            ;W1H97)?;W5T<'5T7W-E=%]A=%]M;V1E;%]T97)M:6"
+    "YA=&EO;@        !O=&AE<E]O=71P=71?<V5T7W-W:71C:&EN9U]F<F]M7VUO9&5L         &]T:&5R7V]U='!U=%]S971?;VY?=V%T8VAD;V< "
+    "                          X    P    !@    @    $          4    (     0    $    !         !   0 P    #@   $@    &  "
+    "  \"     0         !0    @    !    %P    $         $    !<   !T97)M:6YA;%]B;V%R9#UE7W-E<FEE<P .    .     8    (   "
+    " !@         %    \"     $    !     0         )    \"               #@   #     &    \"     0         !0    @    !  "
+    "   @    $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    X "
+    "   !@    @    &          4    (     0    $    !          D    (               .    .     8    (    !@         %   "
+    " \"     $    !     0         )    \"               #@   #     &    \"     0         !0    @    !     @    $       "
+    "  $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( ,3    X    P    !@    @    $ "
+    "         4    (     0    ,    !         !   P M,3  #@   #@    &    \"     8         !0    @    !     0    $       "
+    "  \"0    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .   "
+    " ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (   "
+    "  0    (    !         !   @ Q,   #@   #     &    \"     0         !0    @    !     P    $         $  # \"TQ,  .   "
+    " ,     8    (    !          %    \"     $    #     0         0  , 6S!=  X    P    !@    @    $          4    (    "
+    " 0    ,    !         !   P!;,%T #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    "
+    ".     8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@    &    \"     8        "
+    " !0    @    !     0    $         \"0    @               X    X    !@    @    &          4    (     0    $    !    "
+    "      D    (            \\#\\.    .     8    (    !@         %    \"     $    !     0         )    \"             "
+    "  #@   #@    &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &  "
+    "        4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    !   "
+    "  0         )    \"               #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .  "
+    "  ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (  "
+    "   0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     P    $         $  # %LQ70 .   "
+    " ,     8    (    !          %    \"     $    #     0         0  , 6S%=  X    P    !@    @    $          4    (    "
+    " 0    (    !         !   @!;70  #@   #@    &    \"     8         !0    @    !     0    $         \"0    @         "
+    "  #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    .     8    (    !@"
+    "         %    \"     $    !     0         )    \"            / _#@   #@    &    \"     8         !0    @    !     "
+    "0    $         \"0    @               X    X    !@    @    &          4    (     0    $    !          D    (      "
+    "         .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $      "
+    "    4    (     0    ,    !         !   P!;,%T #@   #     &    \"     0         !0    @    !     @    $         $  "
+    "\" %M=   .    ,     8    (    !          %    \"     $    #     0         0  , 6S!=  X    X    !@    @    &       "
+    "   4    (     0    $    !          D    (            \\#\\.    .     8    (    !@         %    \"     $    !     0"
+    "         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @          "
+    " #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    ,     8    (    !  "
+    "        %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    ,    !       "
+    "  !   P!;,%T #@   $     &    \"     0         !0    @    !    \"0    $         $     D    X,&4V+S0P.38         #@ "
+    "  #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %    \" "
+    "    $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@ "
+    "  #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %    \" "
+    "    $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    ,    !         !   P!;,%T #@ "
+    "  #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !          %    \"  "
+    "   $    \"     0         0  ( 6UT   X    X    !@    @    &          4    (     0    $    !          D    (        "
+    "    \\#\\.    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \""
+    "     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0"
+    "    $    !          D    (               .    .     8    (    !@         %    \"     $    !     0         )    \" "
+    "           / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@"
+    "    @    &          4    (     0    $    !          D    (               .    ,     8    (    !          %    \"  "
+    "   $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@  "
+    " #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %    \"  "
+    "   $    \"     0         0  ( 6UT   X    X    !@    @    &          4    (     0    $    !          D    (        "
+    "       .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"  "
+    "   8         !0    @    !     0    $         \"0    @               X    X    !@    @    &          4    (     0  "
+    "  $    !          D    (               .    .     8    (    !@         %    \"     $    !     0         )    \"   "
+    "            #@   # @   &    \"     (         !0    @    !     0    $         !0 $ \"T    !    B0T  &ED96YT:69I97( "
+    "                                             &]P=&EO;G,                                                  &5X8VQU<V"
+    "EV90                                               &-L;V-K<P                                                   &-L"
+    ";V-K7VUO9&5S                                             &EN:71I86Q?8VQO8VM?9G)E<75E;F-I97,                       "
+    "   &-L;V-K7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0                  &-L;V-K7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L    "
+    "         &-L;V-K7W-E=%]A=%]M;V1E;%]S=&%R=                            &-L;V-K7W-E=%]S=VET8VAI;F=?=&]?;6]D96P       "
+    "               &%N86QO9U]I;G!U=%]C:&%N;F5L<P                               &%N86QO9U]I;G!U=%]M87AI;75M<P          "
+    "                     &%N86QO9U]I;G!U=%]M:6YI;75M<P                               &%N86QO9U]I;G!U=%]S971?<&%R86US7V"
+    "%T7VUO9&5L7W-T87)T         &%N86QO9U]I;G!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E;    &%N86QO9U]O=71P=71?8VAA;FYE"
+    ";',                              &%N86QO9U]O=71P=71?;6%X:6UU;7,                              &%N86QO9U]O=71P=71?;6"
+    "EN:6UU;7,                              &%N86QO9U]O=71P=71?:6YI=&EA;                                &%N86QO9U]O=71P"
+    "=71?9FEN86P                                  &%N86QO9U]O=71P=71?=V%T8VAD;V<                              &%N86QO9U"
+    "]O=71P=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=        &%N86QO9U]O=71P=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P  &%N"
+    "86QO9U]O=71P=71?<V5T7V%T7VUO9&5L7W-T87)T                 &%N86QO9U]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;         "
+    "   &%N86QO9U]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F%T:6]N         &%N86QO9U]O=71P=71?<V5T7W-W:71C:&EN9U]F<F]M7VUO9&5L"
+    "         &%N86QO9U]O=71P=71?<V5T7V]N7W=A=&-H9&]G                     &1I9VET86Q?:6YP=71?8VAA;FYE;',               "
+    "               &1I9VET86Q?;W5T<'5T7V-H86YN96QS                             &1I9VET86Q?;W5T<'5T7V-O;F9I9W5R871I;VX "
+    "                     &1I9VET86Q?;W5T<'5T7VEN:71I86P                              &1I9VET86Q?;W5T<'5T7V9I;F%L      "
+    "                           &1I9VET86Q?;W5T<'5T7W=A=&-H9&]G                             &1I9VET86Q?;W5T<'5T7W-E=%]A"
+    "=%]M;V1E;%]S=&%R=                &1I9VET86Q?;W5T<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P          &1I9VET86Q?;W5T<'5T7W"
+    "-E=%]A=%]M;V1E;%]T97)M:6YA=&EO;@       &1I9VET86Q?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;        &1I9VET86Q?;W5T"
+    "<'5T7W-E=%]O;E]W871C:&1O9P                   &5N8V]D97)?:6YP=71?8VAA;FYE;',                              &5N8V]D97"
+    ")?:6YP=71?<75A9')A='5R90                           &5N8V]D97)?:6YP=71?9G)E<75E;F-Y                             &5N"
+    "8V]D97)?:6YP=71?:6YI=&EA;                                &5N8V]D97)?:6YP=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=     "
+    "   &5N8V]D97)?:6YP=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P  &5N8V]D97)?:6YP=71?<V5T7V%T7VUO9&5L7W-T87)T        "
+    "         &5N8V]D97)?:6YP=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;            '!W;5]O=71P=71?8VAA;FYE;',                   "
+    "               '!W;5]O=71P=71?;6]D97,                                      '!W;5]O=71P=71?9G)E<75E;F-Y            "
+    "                     '!W;5]O=71P=71?8V]N9FEG=7)A=&EO;@                           '!W;5]O=71P=71?86QI9VYM96YT      "
+    "                           '!W;5]O=71P=71?<&]L87)I='D                                  '!W;5]O=71P=71?;&5A9&EN9U]D"
+    "96%D8F%N9                        '!W;5]O=71P=71?=')A:6QI;F=?9&5A9&)A;F0                      '!W;5]O=71P=71?:6YI=&"
+    "EA;                                    '!W;5]O=71P=71?9FEN86P                                      '!W;5]O=71P=71?"
+    "=V%T8VAD;V<                                  '!W;5]O=71P=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=            '!W;5]O=7"
+    "1P=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P      '!W;5]O=71P=71?<V5T7V%T7VUO9&5L7W-T87)T                     '!W"
+    ";5]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;                '!W;5]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F%T:6]N          "
+    "   '!W;5]O=71P=71?<V5T7W-W:71C:&EN9U]F<F]M7VUO9&5L             '!W;5]O=71P=71?<V5T7V]N7W=A=&-H9&]G                "
+    "         &]T:&5R7V]U='!U=%]C:&%N;F5L<P                               &]T:&5R7V]U='!U=%]I;FET:6%L                  "
+    "               &]T:&5R7V]U='!U=%]F:6YA;                                    &]T:&5R7V]U='!U=%]W871C:&1O9P          "
+    "                     &]T:&5R7V]U='!U=%]S971?871?;6]D96Q?<W1A<G0                  &]T:&5R7V]U='!U=%]S971?<W=I=&-H:6"
+    "YG7W1O7VUO9&5L             &]T:&5R7V]U='!U=%]S971?871?;6]D96Q?=&5R;6EN871I;VX          &]T:&5R7V]U='!U=%]S971?<W=I"
+    "=&-H:6YG7V9R;VU?;6]D96P          &]T:&5R7V]U='!U=%]S971?;VY?=V%T8VAD;V<                      &%N86QO9U]I;G!U=%]C;V"
+    "YF:6=U<F%T:6]N<P                       &1I9VET86Q?;W5T<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0      &1I9VET86Q?;W5T"
+    "<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L           .    ,     8    (    !          %    \"     $    !     0   "
+    "      0  $ ,     X   !0    !@    @    $          4    (     0   !\\    !         !     ?    =7!D871E7W)A=&4];F]R;6"
+    "%L.V1E8VEM871I;VX],0 .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #"
+    "@    &    \"     0         !0    @    !    !0    $         $     4   !;,#HR70    X    P    !@    @    $          4"
+    "    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     @    $         $  \" %M"
+    "=   .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     "
+    "8         !0    @    !     0    $         \"0    @               X    X    !@    @    &          4    (     0    $"
+    "    !          D    (               .    .     8    (    !@         %    \"     $    !     0         )    \"      "
+    "         #@   #@    &    \"     0         !0    @    !    !0    $         $     4   !;,#HW70    X    P    !@    @ "
+    "   $          4    (     0    (    !         !   @ Q,   #@   #     &    \"     0         !0    @    !     P    $  "
+    "       $  # \"TQ,  .    .     8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@ "
+    "   &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    $          4 "
+    "   (     0    4    !         !     %    6S Z-UT    .    ,     8    (    !          %    \"     $    \"     0      "
+    "   0  ( ,3    X    P    !@    @    $          4    (     0    ,    !         !   P M,3  #@   #     &    \"     0  "
+    "       !0    @    !     P    $         $  # %LP70 .    ,     8    (    !          %    \"     $    #     0        "
+    " 0  , 6S!=  X    P    !@    @    $          4    (     0    $    !         !   0 P    #@   #@    &    \"     8    "
+    "     !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0    $    !"
+    "          D    (               .    .     8    (    !@         %    \"     $    !     0         )    \"           "
+    " / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    &"
+    "          4    (     0    $    !          D    (            \\#\\.    .     8    (    !@         %    \"     $    "
+    "!     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @   "
+    "            X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0    "
+    "     !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0        "
+    " 0  ( 6UT   X    P    !@    @    $          4    (     0    ,    !         !   P!;,5T #@   #     &    \"     0    "
+    "     !0    @    !     P    $         $  # %LQ70 .    ,     8    (    !          %    \"     $    #     0         0"
+    "  , 6S%=  X    X    !@    @    &          4    (     0    $    !          D    (            \\#\\.    .     8    ("
+    "    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0    @    "
+    "!     0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    ("
+    "               .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &"
+    "    \"     0         !0    @    !    !0    $         $     4   !;,#HW70    X    P    !@    @    $          4    ( "
+    "    0    ,    !         !   P!;-%T #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   . "
+    "   ,     8    (    !          %    \"     $    #     0         0  , 6S!=  X    X    !@    @    &          4    (  "
+    "   0    $    !          D    (            \\#\\.    .     8    (    !@         %    \"     $    !     0         ) "
+    "   \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X"
+    "    !@    @    &          4    (     0    $    !          D    (               .    .     8    (    !          %  "
+    "  \"     $    %     0         0    !0   %LP.C==    #@   #     &    \"     0         !0    @    !     0    $       "
+    "  $  ! #     .    4     8    (    !          %    \"     $    9     0         0    &0   #DY+C4S,C<Y.3DY.3DY.3DY-64"
+    "V+S0P.34         #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    "
+    "!          %    \"     $    #     0         0  , 6S!=  X    P    !@    @    $          4    (     0    ,    !     "
+    "    !   P!;,5T #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    ! "
+    "         %    \"     $    #     0         0  , 6S!=  X    P    !@    @    $          4    (     0    ,    !       "
+    "  !   P!;,%T #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !   "
+    "       %    \"     $    #     0         0  , 6S!=  X    X    !@    @    &          4    (     0    $    !         "
+    " D    (            \\#\\.    .     8    (    !@         %    \"     $    !     0         )    \"               #@ "
+    "  #@    &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &       "
+    "   4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    !     0  "
+    "       )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @            "
+    "   X    X    !@    @    &          4    (     0    $    !          D    (               .    ,     8    (    !    "
+    "      %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    (    !         "
+    "!   @!;70  #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !    "
+    "      %    \"     $    \"     0         0  ( 6UT   X    X    !@    @    &          4    (     0    $    !         "
+    " D    (               .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   "
+    "#@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    &         "
+    " 4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    !     0    "
+    "     )    \"               #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    .    "
+    " 8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0  "
+    "  @    !     0    $         \"0    @               X   !P(0  !@    @    \"          4    (     0    $    !        "
+    "  4 !  L     0   +@,  !I9&5N=&EF:65R                                             &]P=&EO;G,                       "
+    "                          97AC;'5S:79E                                              !C;&]C:W,                     "
+    "                             &-L;V-K7VUO9&5S                                            :6YI=&EA;%]C;&]C:U]F<F5Q=6"
+    "5N8VEE<P                        !C;&]C:U]S971?<&%R86US7V%T7VUO9&5L7W-T87)T                 &-L;V-K7W-E=%]P87)A;7-?"
+    "<W=I=&-H:6YG7W1O7VUO9&5L            8VQO8VM?<V5T7V%T7VUO9&5L7W-T87)T                          !C;&]C:U]S971?<W=I=&"
+    "-H:6YG7W1O7VUO9&5L                     &%N86QO9U]I;G!U=%]C:&%N;F5L<P                              86YA;&]G7VEN<'5T"
+    "7VUA>&EM=6US                              !A;F%L;V=?:6YP=71?;6EN:6UU;7,                              &%N86QO9U]I;G"
+    "!U=%]S971?<&%R86US7V%T7VUO9&5L7W-T87)T        86YA;&]G7VEN<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L  !A;F%L;V=?"
+    ";W5T<'5T7V-H86YN96QS                             &%N86QO9U]O=71P=71?;6%X:6UU;7,                             86YA;&"
+    "]G7V]U='!U=%]M:6YI;75M<P                            !A;F%L;V=?;W5T<'5T7VEN:71I86P                              &%N"
+    "86QO9U]O=71P=71?9FEN86P                                 86YA;&]G7V]U='!U=%]W871C:&1O9P                            "
+    "!A;F%L;V=?;W5T<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0      &%N86QO9U]O=71P=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D"
+    "96P 86YA;&]G7V]U='!U=%]S971?871?;6]D96Q?<W1A<G0               !A;F%L;V=?;W5T<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P   "
+    "       &%N86QO9U]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F%T:6]N        86YA;&]G7V]U='!U=%]S971?<W=I=&-H:6YG7V9R;VU?;6]D"
+    "96P       !A;F%L;V=?;W5T<'5T7W-E=%]O;E]W871C:&1O9P                   &1I9VET86Q?:6YP=71?8VAA;FYE;',               "
+    "              9&EG:71A;%]O=71P=71?8VAA;FYE;',                           !D:6=I=&%L7V]U='!U=%]C;VYF:6=U<F%T:6]N    "
+    "                 &1I9VET86Q?;W5T<'5T7VEN:71I86P                             9&EG:71A;%]O=71P=71?9FEN86P           "
+    "                    !D:6=I=&%L7V]U='!U=%]W871C:&1O9P                           &1I9VET86Q?;W5T<'5T7W-E=%]A=%]M;V1E"
+    ";%]S=&%R=               9&EG:71A;%]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;         !D:6=I=&%L7V]U='!U=%]S971?871?;6"
+    "]D96Q?=&5R;6EN871I;VX      &1I9VET86Q?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;       9&EG:71A;%]O=71P=71?<V5T7V]N"
+    "7W=A=&-H9&]G                  !E;F-O9&5R7VEN<'5T7V-H86YN96QS                             &5N8V]D97)?:6YP=71?<75A9'"
+    ")A='5R90                          96YC;V1E<E]I;G!U=%]F<F5Q=65N8WD                           !E;F-O9&5R7VEN<'5T7VEN"
+    ":71I86P                              &5N8V]D97)?:6YP=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=       96YC;V1E<E]I;G!U=%"
+    "]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E; !E;F-O9&5R7VEN<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                &5N8V]D97)?:6YP"
+    "=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;           <'=M7V]U='!U=%]C:&%N;F5L<P                                !P=VU?;W5T<'"
+    "5T7VUO9&5S                                     '!W;5]O=71P=71?9G)E<75E;F-Y                                <'=M7V]U"
+    "='!U=%]C;VYF:6=U<F%T:6]N                          !P=VU?;W5T<'5T7V%L:6=N;65N=                                '!W;5"
+    "]O=71P=71?<&]L87)I='D                                 <'=M7V]U='!U=%]L96%D:6YG7V1E861B86YD                      !P"
+    "=VU?;W5T<'5T7W1R86EL:6YG7V1E861B86YD                     '!W;5]O=71P=71?:6YI=&EA;                                 "
+    "  <'=M7V]U='!U=%]F:6YA;                                     !P=VU?;W5T<'5T7W=A=&-H9&]G                            "
+    "     '!W;5]O=71P=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%R=           <'=M7V]U='!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V"
+    "1E;     !P=VU?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                    '!W;5]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;V1E;   "
+    "            <'=M7V]U='!U=%]S971?871?;6]D96Q?=&5R;6EN871I;VX           !P=VU?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V"
+    "1E;            '!W;5]O=71P=71?<V5T7V]N7W=A=&-H9&]G                        ;W1H97)?;W5T<'5T7V-H86YN96QS            "
+    "                  !O=&AE<E]O=71P=71?:6YI=&EA;                                &]T:&5R7V]U='!U=%]F:6YA;             "
+    "                      ;W1H97)?;W5T<'5T7W=A=&-H9&]G                              !O=&AE<E]O=71P=71?<V5T7V%T7VUO9&5L"
+    "7W-T87)T                 &]T:&5R7V]U='!U=%]S971?<W=I=&-H:6YG7W1O7VUO9&5L            ;W1H97)?;W5T<'5T7W-E=%]A=%]M;V"
+    "1E;%]T97)M:6YA=&EO;@        !O=&AE<E]O=71P=71?<V5T7W-W:71C:&EN9U]F<F]M7VUO9&5L         &]T:&5R7V]U='!U=%]S971?;VY?"
+    "=V%T8VAD;V<                     #@   #     &    \"     0         !0    @    !     0    $         $  ! #     .    *"
+    " ,   8    (    !          %    \"     $   #V @   0         0    ]@(  &5N8S!?9&ER/3 [96YC,%]F:6QT97(],3ME;F,P7V$],3"
+    "ME;F,P7V(],3ME;F,P7WH],#ME;F,P7W)E;&]A9#TP.V5N8S%?9&ER/3 [96YC,5]F:6QT97(],3ME;F,Q7V$],3ME;F,Q7V(],3ME;F,Q7WH],#ME"
+    ";F,Q7W)E;&]A9#TP.V5N8S)?9&ER/3 [96YC,E]F:6QT97(],3ME;F,R7V$],3ME;F,R7V(],3ME;F,R7WH],#ME;F,R7W)E;&]A9#TP.V5N8S-?9&"
+    "ER/3 [96YC,U]F:6QT97(],3ME;F,S7V$],3ME;F,S7V(],3ME;F,S7WH],#ME;F,S7W)E;&]A9#TP.V5N8S1?9&ER/3 [96YC-%]F:6QT97(],3ME"
+    ";F,T7V$],3ME;F,T7V(],3ME;F,T7WH],#ME;F,T7W)E;&]A9#TP.V5N8S5?9&ER/3 [96YC-5]F:6QT97(],3ME;F,U7V$],3ME;F,U7V(],3ME;F"
+    ",U7WH],#ME;F,U7W)E;&]A9#TP.V5N8S9?9&ER/3 [96YC-E]F:6QT97(],3ME;F,V7V$],3ME;F,V7V(],3ME;F,V7WH],#ME;F,V7W)E;&]A9#TP"
+    ".V5N8S=?9&ER/3 [96YC-U]F:6QT97(],3ME;F,W7V$],3ME;F,W7V(],3ME;F,W7WH],#ME;F,W7W)E;&]A9#TP.V5X=%]I;G1?<&]L87)I='D],#"
+    "MF=7-E7W!O;&%R:71Y/3 [8V]N=F5R=%]P;VQA<FET>3TP.W=A=&-H9&]G7W!O;&%R:71Y/3 [97AT7VEN=%]W871C:&1O9STP.V9U<V5?=V%T8VAD"
+    ";V<],#MT<FEG,5]W871C:&1O9STP.W=A=&-H9&]G7W1O7W1R:6<Q/3 [=V%T8VAD;V=?=&]?=')I9S(],#MC;W5N=&5R7W1O7W1R:6<P/3 [=')I9V"
+    "=E<E]A9&-S/3 [;&%T8VA?;VY?861C/3 [<'=M7VEM;65D:6%T93TP   .    .     8    (    !@         %    \"     $    !     0 "
+    "        )    \"               #@   #@    &    \"     0         !0    @    !    !@    $         $     8   !;,#HQ-ET"
+    "   X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0  "
+    "  @    !     @    $         $  \" %M=   .    .     8    (    !@         %    \"     $    !     0         )    \"  "
+    "             #@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@ "
+    "   @    &          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"   "
+    "  $    !     0         )    \"               #@   #@    &    \"     0         !0    @    !    !0    $         $   "
+    "  4   !;,#HW70    X    P    !@    @    $          4    (     0    (    !         !   @ Q,   #@   #     &    \"    "
+    " 0         !0    @    !     P    $         $  # \"TQ,  .    .     8    (    !@         %    \"     $    !     0   "
+    "      )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0    @             "
+    "  X    X    !@    @    $          4    (     0    4    !         !     %    6S Z-UT    .    ,     8    (    !     "
+    "     %    \"     $    \"     0         0  ( ,3    X    P    !@    @    $          4    (     0    ,    !         !"
+    "   P M,3  #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !      "
+    "    %    \"     $    #     0         0  , 6S!=  X    P    !@    @    $          4    (     0    $    !         !  "
+    " 0 P    #@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @ "
+    "   &          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $  "
+    "  !     0         )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @ "
+    "              X    X    !@    @    &          4    (     0    $    !          D    (            \\#\\.    .     8 "
+    "   (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0    @"
+    "    !     0    $         \"0    @               X    P    !@    @    $          4    (     0    (    !         !  "
+    " @!;70  #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !       "
+    "   %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    ,    !         !  "
+    " P!;,5T #@   #     &    \"     0         !0    @    !     P    $         $  # %LQ70 .    ,     8    (    !        "
+    "  %    \"     $    #     0         0  , 6S)=  X    X    !@    @    &          4    (     0    $    !          D   "
+    " (            \\#\\.    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@ "
+    "   &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4 "
+    "   (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    !     0       "
+    "  )    \"               #@   #@    &    \"     0         !0    @    !    !0    $         $     4   !;,#HW70    X  "
+    "  P    !@    @    $          4    (     0    ,    !         !   P!;-%T #@   #@    &    \"     0         !0    @   "
+    " !    !@    $         $     8    T,&4V+S$   X    P    !@    @    $          4    (     0    ,    !         !   P!;"
+    ",%T #@   #@    &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &"
+    "          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    ! "
+    "    0         )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @     "
+    "          X    X    !@    @    $          4    (     0    4    !         !     %    6S Z-UT    .    ,     8    (  "
+    "  !          %    \"     $    !     0         0  $ ,     X   !     !@    @    $          4    (     0    D    !   "
+    "      !     )    -#!E-B\\T,#DV          X    P    !@    @    $          4    (     0    ,    !         !   P!;,%T "
+    "#@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !          %    \""
+    "     $    #     0         0  , 6S%=  X    P    !@    @    $          4    (     0    ,    !         !   P!;,%T #@ "
+    "  #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !          %    \"  "
+    "   $    #     0         0  , 6S!=  X    P    !@    @    $          4    (     0    ,    !         !   P!;,%T #@   "
+    "#     &    \"     0         !0    @    !     P    $         $  # %LP70 .    .     8    (    !@         %    \"    "
+    " $    !     0         )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0  "
+    "  @               X    X    !@    @    &          4    (     0    $    !          D    (            \\#\\.    .   "
+    "  8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0 "
+    "   @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4    (     0    $    !        "
+    "  D    (               .    .     8    (    !@         %    \"     $    !     0         )    \"               #@  "
+    " #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %    \"  "
+    "   $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@  "
+    " #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    .     8    (    !@         %    \"  "
+    "   $    !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0"
+    "    @               X    X    !@    @    &          4    (     0    $    !          D    (               .    .   "
+    "  8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0 "
+    "   @    !     0    $         \"0    @               X    H(   !@    @    \"          4    (     0    $    !       "
+    "   4 !  M     0   (D-  !I9&5N=&EF:65R                                              !O<'1I;VYS                     "
+    "                             !E>&-L=7-I=F4                                               !C;&]C:W,                "
+    "                                   !C;&]C:U]M;V1E<P                                            !I;FET:6%L7V-L;V-K7"
+    "V9R97%U96YC:65S                          !C;&]C:U]S971?<&%R86US7V%T7VUO9&5L7W-T87)T                  !C;&]C:U]S971"
+    "?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E;             !C;&]C:U]S971?871?;6]D96Q?<W1A<G0                           !C;&]C:"
+    "U]S971?<W=I=&-H:6YG7W1O7VUO9&5L                      !A;F%L;V=?:6YP=71?8VAA;FYE;',                               !"
+    "A;F%L;V=?:6YP=71?8V]N9FEG=7)A=&EO;G,                       !A;F%L;V=?:6YP=71?;6%X:6UU;7,                          "
+    "     !A;F%L;V=?:6YP=71?;6EN:6UU;7,                               !A;F%L;V=?:6YP=71?<V5T7W!A<F%M<U]A=%]M;V1E;%]S=&%"
+    "R=         !A;F%L;V=?:6YP=71?<V5T7W!A<F%M<U]S=VET8VAI;F=?=&]?;6]D96P   !A;F%L;V=?;W5T<'5T7V-H86YN96QS             "
+    "                 !A;F%L;V=?;W5T<'5T7VUA>&EM=6US                              !A;F%L;V=?;W5T<'5T7VUI;FEM=6US       "
+    "                       !A;F%L;V=?;W5T<'5T7VEN:71I86P                               !A;F%L;V=?;W5T<'5T7V9I;F%L     "
+    "                             !A;F%L;V=?;W5T<'5T7W=A=&-H9&]G                              !A;F%L;V=?;W5T<'5T7W-E=%]"
+    "P87)A;7-?871?;6]D96Q?<W1A<G0       !A;F%L;V=?;W5T<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L  !A;F%L;V=?;W5T<'5T7"
+    "W-E=%]A=%]M;V1E;%]S=&%R=                 !A;F%L;V=?;W5T<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P           !A;F%L;V=?;W5"
+    "T<'5T7W-E=%]A=%]M;V1E;%]T97)M:6YA=&EO;@        !A;F%L;V=?;W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;         !A;F%L;"
+    "V=?;W5T<'5T7W-E=%]O;E]W871C:&1O9P                    !D:6=I=&%L7VEN<'5T7V-H86YN96QS                              !"
+    "D:6=I=&%L7V]U='!U=%]C:&%N;F5L<P                            !D:6=I=&%L7V]U='!U=%]C;VYF:6=U<F%T:6]N                 "
+    "     !D:6=I=&%L7V]U='!U=%]I;FET:6%L                              !D:6=I=&%L7V]U='!U=%]F:6YA;                      "
+    "           !D:6=I=&%L7V]U='!U=%]W871C:&1O9P                            !D:6=I=&%L7V]U='!U=%]S971?<&%R86US7V%T7VUO9"
+    "&5L7W-T87)T      !D:6=I=&%L7V]U='!U=%]S971?<&%R86US7W-W:71C:&EN9U]T;U]M;V1E; !D:6=I=&%L7V]U='!U=%]S971?871?;6]D96Q"
+    "?<W1A<G0               !D:6=I=&%L7V]U='!U=%]S971?<W=I=&-H:6YG7W1O7VUO9&5L          !D:6=I=&%L7V]U='!U=%]S971?871?;"
+    "6]D96Q?=&5R;6EN871I;VX       !D:6=I=&%L7V]U='!U=%]S971?<W=I=&-H:6YG7V9R;VU?;6]D96P       !D:6=I=&%L7V]U='!U=%]S971"
+    "?;VY?=V%T8VAD;V<                   !E;F-O9&5R7VEN<'5T7V-H86YN96QS                              !E;F-O9&5R7VEN<'5T7"
+    "W%U861R871U<F4                           !E;F-O9&5R7VEN<'5T7V9R97%U96YC>0                            !E;F-O9&5R7VE"
+    "N<'5T7VEN:71I86P                               !E;F-O9&5R7VEN<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0       !E;F-O9"
+    "&5R7VEN<'5T7W-E=%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L  !E;F-O9&5R7VEN<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                 !"
+    "E;F-O9&5R7VEN<'5T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P           !P=VU?;W5T<'5T7V-H86YN96QS                             "
+    "     !P=VU?;W5T<'5T7VUO9&5S                                      !P=VU?;W5T<'5T7V9R97%U96YC>0                     "
+    "           !P=VU?;W5T<'5T7V-O;F9I9W5R871I;VX                           !P=VU?;W5T<'5T7V%L:6=N;65N=                "
+    "                 !P=VU?;W5T<'5T7W!O;&%R:71Y                                  !P=VU?;W5T<'5T7VQE861I;F=?9&5A9&)A;F0"
+    "                       !P=VU?;W5T<'5T7W1R86EL:6YG7V1E861B86YD                      !P=VU?;W5T<'5T7VEN:71I86P      "
+    "                             !P=VU?;W5T<'5T7V9I;F%L                                      !P=VU?;W5T<'5T7W=A=&-H9&]"
+    "G                                  !P=VU?;W5T<'5T7W-E=%]P87)A;7-?871?;6]D96Q?<W1A<G0           !P=VU?;W5T<'5T7W-E="
+    "%]P87)A;7-?<W=I=&-H:6YG7W1O7VUO9&5L      !P=VU?;W5T<'5T7W-E=%]A=%]M;V1E;%]S=&%R=                     !P=VU?;W5T<'5"
+    "T7W-E=%]S=VET8VAI;F=?=&]?;6]D96P               !P=VU?;W5T<'5T7W-E=%]A=%]M;V1E;%]T97)M:6YA=&EO;@            !P=VU?;"
+    "W5T<'5T7W-E=%]S=VET8VAI;F=?9G)O;5]M;V1E;             !P=VU?;W5T<'5T7W-E=%]O;E]W871C:&1O9P                        !"
+    "O=&AE<E]O=71P=71?8VAA;FYE;',                               !O=&AE<E]O=71P=71?:6YI=&EA;                            "
+    "     !O=&AE<E]O=71P=71?9FEN86P                                   !O=&AE<E]O=71P=71?=V%T8VAD;V<                    "
+    "           !O=&AE<E]O=71P=71?<V5T7V%T7VUO9&5L7W-T87)T                  !O=&AE<E]O=71P=71?<V5T7W-W:71C:&EN9U]T;U]M;"
+    "V1E;             !O=&AE<E]O=71P=71?<V5T7V%T7VUO9&5L7W1E<FUI;F%T:6]N          !O=&AE<E]O=71P=71?<V5T7W-W:71C:&EN9U]"
+    "F<F]M7VUO9&5L          !O=&AE<E]O=71P=71?<V5T7V]N7W=A=&-H9&]G                                #@   #     &    \"   "
+    "  0         !0    @    !     0    $         $  ! #     .    <     8    (    !          %    \"     $    ^     0   "
+    "      0    /@   &0P/61I9VET86P[9#$]9&EG:71A;#ML960]875T;SMU<&1A=&5?<F%T93UN;W)M86P[9&5C:6UA=&EO;CTQ   .    .     8"
+    "    (    !@         %    \"     $    !     0         )    \"               #@   #     &    \"     0         !0    "
+    "@    !     P    $         $  # %LP70 .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   "
+    "X    P    !@    @    $          4    (     0    (    !         !   @!;70  #@   #@    &    \"     8         !0    @"
+    "    !     0    $         \"0    @               X    X    !@    @    &          4    (     0    $    !          D "
+    "   (               .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@ "
+    "   &    \"     8         !0    @    !     0    $         \"0    @               X    X    !@    @    $          4 "
+    "   (     0    4    !         !     %    6S Z,5T    .    ,     8    (    !          %    \"     $    \"     0      "
+    "   0  ( 6UT   X    P    !@    @    $          4    (     0    (    !         !   @ Q,   #@   #     &    \"     0  "
+    "       !0    @    !     P    $         $  # \"TQ,  .    .     8    (    !@         %    \"     $    !     0       "
+    "  )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X "
+    "   X    !@    @    $          4    (     0    4    !         !     %    6S Z,5T    .    ,     8    (    !         "
+    " %    \"     $    \"     0         0  ( ,3    X    P    !@    @    $          4    (     0    ,    !         !   P"
+    " M,3  #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    ,     8    (    !          "
+    "%    \"     $    #     0         0  , 6S!=  X    P    !@    @    $          4    (     0    $    !         !   0 P"
+    "    #@   #@    &    \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &"
+    "          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"     $    ! "
+    "    0         )    \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @     "
+    "          X    X    !@    @    &          4    (     0    $    !          D    (            \\#\\.    .     8    ("
+    "    !@         %    \"     $    !     0         )    \"               #@   #@    &    \"     8         !0    @    "
+    "!     0    $         \"0    @               X    P    !@    @    $          4    (     0    (    !         !   @!;"
+    "70  #@   #     &    \"     0         !0    @    !     @    $         $  \" %M=   .    ,     8    (    !          %"
+    "    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $          4    (     0    ,    !         !   P!;"
+    ",5T #@   #     &    \"     0         !0    @    !     P    $         $  # %LQ70 .    ,     8    (    !          % "
+    "   \"     $    #     0         0  , 6S%=  X    X    !@    @    &          4    (     0    $    !          D    (  "
+    "             .    .     8    (    !@         %    \"     $    !     0         )    \"               #@   #@    &  "
+    "  \"     8         !0    @    !     0    $         \"0    @           #P/PX    X    !@    @    &          4    (  "
+    "   0    $    !          D    (               .    .     8    (    !@         %    \"     $    !     0         )   "
+    " \"            / _#@   #@    &    \"     8         !0    @    !     0    $         \"0    @               X    X  "
+    "  !@    @    &          4    (     0    $    !          D    (               .    .     8    (    !          %    "
+    "\"     $    %     0         0    !0   %LP.C%=    #@   #     &    \"     0         !0    @    !     P    $         "
+    "$  # %LT70 .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@    @    $    "
+    "      4    (     0    ,    !         !   P!;,%T #@   #@    &    \"     8         !0    @    !     0    $         \""
+    "0    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    .  "
+    "   8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@    &    \"     8         !0"
+    "    @    !     0    $         \"0    @               X    P    !@    @    $          4    (     0    (    !       "
+    "  !   @!;70  #@   #     &    \"     0         !0    @    !     P    $         $  # %LP70 .    .     8    (    !   "
+    "       %    \"     $    '     0         0    !P   #$O,\"XP,C  #@   #     &    \"     0         !0    @    !     @ "
+    "   $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@"
+    "    @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     @ "
+    "   $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@"
+    "    @    $          4    (     0    ,    !         !   P!;,%T #@   #     &    \"     0         !0    @    !     P "
+    "   $         $  # %LP70 .    ,     8    (    !          %    \"     $    #     0         0  , 6S!=  X    X    !@  "
+    "  @    &          4    (     0    $    !          D    (            \\#\\.    .     8    (    !@         %    \"  "
+    "   $    !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0"
+    "    @           #P/PX    X    !@    @    &          4    (     0    $    !          D    (               .    .   "
+    "  8    (    !@         %    \"     $    !     0         )    \"            / _#@   #@    &    \"     8         !0 "
+    "   @    !     0    $         \"0    @               X    X    !@    @    &          4    (     0    $    !        "
+    "  D    (               .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    P    !@  "
+    "  @    $          4    (     0    (    !         !   @!;70  #@   #     &    \"     0         !0    @    !     @   "
+    " $         $  \" %M=   .    ,     8    (    !          %    \"     $    \"     0         0  ( 6UT   X    X    !@  "
+    "  @    &          4    (     0    $    !          D    (               .    .     8    (    !@         %    \"    "
+    " $    !     0         )    \"               #@   #@    &    \"     8         !0    @    !     0    $         \"0  "
+    "  @               X    X    !@    @    &          4    (     0    $    !          D    (               .    .     "
+    "8    (    !@         %    \"     $    !     0         )    \"               #@   +@!   &    \"     (         !0   "
+    " @    !     0    $         !0 $ !$    !    50   &]L9%]N86UE            ;VQD7V)L;V-K          !I<U]U;FEQ=64        "
+    "  &ES7V1E;&5T960         :7-?;6]D96Q?8VQO<VEN9P     .    .     8    (    !          %    \"     $    %     0      "
+    "   0    !0   $A)3\"TQ    #@   #@    &    \"     8         !0    @    !     0    $         \"0    @         !H!30 X"
+    "    P    !@    @    ) @        4    (     0    $    !          (  0 !    #@   #     &    \"     D\"        !0    @"
+    "    !     0    $          @ !       .    ,     8    (    \"0(        %    \"     $    !     0         \"  $       "
+  }
+  DataRecord {
+    Tag			    DataTag1
+    Data		    "  %)30     .    : $   8    (     @         %    \"     $    !     0         %  0 #     $    ,    ;V)J96"
+    "-T7VYA;64       X    8 0  !@    @    \"          4    (     0    $    !          4 !  -     0   \"<   !O;&1?;F%M90"
+    "      :7-?9&5L971E9    &]B:F5C=%]B;&]C:P  #@   #@    &    \"     0         !0    @    !    !0    $         $     4"
+    "   !(24PM,0    X    P    !@    @    ) @        4    (     0    $    !          (  0      #@   #@    &    \"     8 "
+    "        !0    @    !     0    $         \"0    @         !H!30 "
+  }
+  DataRecord {
+    Tag			    DataTag2
+    Data		    "  %)30     .    : $   8    (     @         %    \"     $    !     0         %  0 #     $    ,    ;V)J96"
+    "-T7VYA;64       X    8 0  !@    @    \"          4    (     0    $    !          4 !  -     0   \"<   !O;&1?;F%M90"
+    "      :7-?9&5L971E9    &]B:F5C=%]B;&]C:P  #@   #@    &    \"     0         !0    @    !    !0    $         $     4"
+    "   !(24PM,0    X    P    !@    @    ) @        4    (     0    $    !          (  0      #@   #@    &    \"     8 "
+    "        !0    @    !     0    $         \"0    @         !H!30 "
+  }
+}

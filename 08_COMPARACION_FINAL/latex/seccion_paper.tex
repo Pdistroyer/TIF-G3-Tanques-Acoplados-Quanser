@@ -1,0 +1,30 @@
+% =====================================================================
+% Seccion para el PAPER (IEEEtran, dos columnas). Requiere en el preambulo:
+%   \usepackage{graphicx,amsmath}
+%   \input{tablas/macros_validacion}
+%   \input{tablas/macros_campana}
+% Tablas y figuras generadas por 08_COMPARACION_FINAL/ejecutar_todo.m (MATLAB R2018a).
+% =====================================================================
+
+\subsection{Backstepping con compensación neuronal RBF}
+Al primer paso del BS se añade una red RBF de seis gaussianas normalizadas en $L_2$ (centros en 0, 5, \ldots, 25~cm; ancho de 3,5~cm) que estima en línea el error de modelo:
+\begin{align}
+w_d &= \frac{\dot r - k_2 z_2 + a_3\sqrt{L_2} - \hat{\mathbf W}_2^{\!\top}\boldsymbol\phi(L_2)}{a_2},\\
+\dot{\hat{\mathbf W}}_2 &= \Gamma_2(\boldsymbol\phi z_2 - \sigma\hat{\mathbf W}_2),
+\end{align}
+con $\Gamma_2 = 0{,}2$ y $\sigma = 0{,}01$. La red solo aprende si $|z_2| < 2$~cm, y la modificación $\sigma$ mantiene acotados los pesos. Con $\boldsymbol\phi \equiv 1$ y $\sigma = 0$ se recupera la acción integral. No requiere entrenamiento fuera de línea.
+
+\subsection{Gemelo digital y comparación final}
+El modelo identificado, junto con el retardo, la zona muerta, el ruido, el gobernador de referencia, las saturaciones y el anti-rebose, forma un gemelo digital del lazo implementado en QUARC. Frente a las corridas reales de BS, BSI, LQR y LQI, que no se usaron en la identificación, la diferencia máxima en el error en régimen es de \valMaxDiff{}~cm (Tabla~\ref{tab:validacion_gemelo}). El gemelo subestima la variación de la tensión de los BS, porque el ruido real del sensor es mayor; por eso $\sigma_V$ solo se compara entre simulaciones. Con el gemelo validado se compararon los cinco controladores (Tabla~\ref{tab:campana}). El BS-RBF se evaluó en simulación; su implementación en QUARC y su ensayo en planta quedan como trabajo futuro.
+
+\input{tablas/tab_validacion_paper}
+\input{tablas/tab_campana_paper}
+
+Con los parámetros de catálogo, que representan la incertidumbre paramétrica de la problemática, el BS v1m queda con \eBSCat{}~cm de error y el LQR con \eLQRCat{}~cm, porque su punto de operación depende del modelo. El BSI (\eBSICat{}~cm), el LQI (\eLQICat{}~cm) y el BS-RBF (\eRBFCat{}~cm) eliminan el error (Fig.~\ref{fig:catalogo_p}). Con la bomba al 80\,\%, el BS v1m solo pierde \eBSBomba{}~cm, porque el lazo interno atenúa el error del actuador, mientras que el LQR pierde \eLQRBomba{}~cm. Con el retardo duplicado y el triple de ruido, el BS-RBF mantiene \eRBFRob{}~cm de error sin oscilar. A 15~cm, la red estima un error de modelo de \dosRBFquince{}~cm/s frente al valor verdadero de \dosRealquince{}~cm/s: aprende el error físico del modelo. Como en esta planta ese error varía poco con el nivel, el BS-RBF iguala al BSI en error y aporta además una estimación explícita del error de modelo.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_catalogo.png}
+\caption{Error $L_2 - r$ y tensión con controladores diseñados con el modelo de catálogo (gemelo digital).}
+\label{fig:catalogo_p}
+\end{figure}

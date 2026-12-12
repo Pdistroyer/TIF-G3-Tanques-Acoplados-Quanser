@@ -1,0 +1,84 @@
+% =====================================================================
+% Seccion para el INFORME (una columna). Requiere en el preambulo:
+%   \usepackage{graphicx,longtable,amsmath}
+%   \input{tablas/macros_validacion}
+%   \input{tablas/macros_campana}
+% Las tablas y macros las genera 08_COMPARACION_FINAL/ejecutar_todo.m (MATLAB R2018a).
+% Copiar las carpetas tablas/ y figuras/ junto al .tex principal.
+% =====================================================================
+
+\section{Validación del gemelo digital y comparación final}
+\label{sec:comparacion_final}
+
+\subsection{Gemelo digital de la planta}
+Para comparar los cinco controladores en las mismas condiciones se construyó un gemelo digital de la planta a partir del modelo identificado experimentalmente:
+\begin{align}
+\dot L_1 &= b\,\max\!\big(V(t-\theta)-V_{dz},\,0\big) - a_1\sqrt{L_1}, \\
+\dot L_2 &= a_2\sqrt{L_1} - a_3\sqrt{L_2},
+\end{align}
+con $b = 0{,}2585$~cm/(s$\cdot$V), $V_{dz} = 1{,}227$~V, $a_1 = 0{,}4067$, $a_2 = 0{,}3754$, $a_3 = 0{,}3291$~cm$^{1/2}$/s y $\theta = 0{,}30$~s. El gemelo incluye todos los elementos del lazo implementado en QUARC: ruido de medición, filtro de sensor ($\tau_s = 0{,}1592$~s), gobernador de referencia (límite de pendiente de 0,25~cm/s y filtro de segundo orden con $\omega_n = 0{,}25$~rad/s), límite anti-rebose de T1, saturación de 0 a 12~V, corte a 26~cm, filtro de la orden ($\tau_v = 0{,}05$~s) y el mismo método de integración que el modelo en tiempo real (Euler con paso de 0,002~s). Los cuatro controladores ensayados se programaron con las mismas ecuaciones y ganancias que sus modelos QUARC.
+
+\subsection{Validación frente a la planta real}
+Antes de usar el gemelo para evaluar un controlador nuevo, se verificó que reproduce el comportamiento en lazo cerrado de la planta real. Para ello se simularon los cuatro controladores ya ensayados (BS v1m, BSI, LQR y LQI) con el mismo experimento y se calcularon los mismos índices, con las mismas ventanas de tiempo, que en las corridas reales. Estas corridas no se usaron para identificar el modelo, por lo que constituyen una validación independiente. La Tabla~\ref{tab:validacion_gemelo} resume la comparación: en los \valNcasos{} casos, la diferencia máxima entre el error en régimen medido en la planta y el predicho por el gemelo es de \valMaxDiff{}~cm, del mismo orden que la resolución de la lectura con regla ($\pm0{,}2$~cm). El gemelo también reproduce la degradación del LQR con la bomba al 80\,\%, que es precisamente el fenómeno que se estudia. La Fig.~\ref{fig:validacion} superpone los niveles medidos y simulados. El gemelo reproduce el error en régimen y los tiempos de establecimiento, pero subestima la variación de la tensión en los dos backstepping ($\sigma_V$ de 0,89 y 0,56~V en la planta frente a menos de 0,1~V en el gemelo): el ruido real del sensor, amplificado por la ganancia de la ley de control, es mayor que el modelado. Por ello, $\sigma_V$ solo se compara entre simulaciones y no se usa como evidencia absoluta.
+
+\input{tablas/tab_validacion_informe}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/fig_validacion.png}
+\caption{Nivel $L_2$ medido en la planta y simulado con el gemelo digital para los cuatro controladores ensayados (planta sana).}
+\label{fig:validacion}
+\end{figure}
+
+El gemelo tiene dos limitaciones conocidas: no modela la deriva del cero del sensor de T2 ni las lecturas falsas al mover la válvula de perturbación, ambas observadas en los ensayos. Por ello, la comparación se hace con el error medido por el sensor, igual que en los ensayos.
+
+\subsection{Control backstepping con compensación neuronal RBF}
+El controlador propuesto añade al backstepping v1m una red de funciones de base radial (RBF) que estima en línea el error de modelo del primer paso. Con $z_2 = L_2 - r$ y $\boldsymbol{\phi}(L_2)$ el vector de seis gaussianas normalizadas (centros en 0, 5, \ldots, 25~cm y ancho de 3,5~cm), el control virtual y la ley de adaptación son
+\begin{align}
+w_d &= \frac{\dot r - k_2 z_2 + a_3\sqrt{L_2} - \hat{\mathbf W}_2^{\!\top}\boldsymbol{\phi}(L_2)}{a_2}, \\
+\dot{\hat{\mathbf W}}_2 &= \Gamma_2\big(\boldsymbol{\phi}\,z_2 - \sigma\,\hat{\mathbf W}_2\big),
+\end{align}
+con $\Gamma_2 = 0{,}2$ y $\sigma = 0{,}01$. La red solo aprende cuando $|z_2| < 2$~cm y $L_1 > 3$~cm, lo que evita aprender durante el llenado, y cada peso se limita a $|\hat W_{2,i}| \le 1$. El segundo paso es el del BS v1m, con la derivada $\dot w_d$ calculada analíticamente e incluyendo el término $\dot{\hat{\mathbf W}}_2^{\!\top}\boldsymbol{\phi}$. Con la función de Lyapunov $V = \tfrac12 z_1^2 + \tfrac12 z_2^2 + \tfrac{1}{2\Gamma_2}\tilde{\mathbf W}_2^{\!\top}\tilde{\mathbf W}_2$, la modificación $\sigma$ garantiza que los errores y los pesos permanezcan acotados. Si $\boldsymbol\phi \equiv 1$ y $\sigma = 0$, la ley se reduce a una acción integral, de modo que el BS-RBF generaliza el BSI: en lugar de un único término de corrección, aprende un error de modelo que depende del nivel. La red no requiere entrenamiento fuera de línea; sus pesos se ajustan durante la operación.
+
+Por limitaciones de tiempo de laboratorio, el BS-RBF se evaluó en el gemelo digital validado; su implementación en QUARC y el ensayo en planta quedan como trabajo futuro.
+
+\subsection{Comparación final}
+Los cinco controladores se evaluaron en el gemelo con el experimento estándar en cinco escenarios. En todos, la planta es la identificada y lo que cambia es el modelo que usa el controlador o el estado del actuador: (1)~planta sana; (2)~bomba al 80\,\%; (3)~controladores diseñados con los parámetros de catálogo de Quanser, que es la incertidumbre paramétrica de la problemática; (4)~catálogo y bomba al 80\,\% a la vez; y (5)~retardo duplicado (0,6~s) y ruido de 0,1~cm, como prueba de robustez. La Tabla~\ref{tab:campana} resume el error en régimen medio y la Tabla~\ref{tab:campana_detalle} da el detalle.
+
+\input{tablas/tab_campana_paper}
+
+\input{tablas/tab_campana_informe}
+
+\paragraph{Incertidumbre paramétrica (modelo de catálogo).}
+Es el escenario central de la problemática (Tabla~\ref{tab:catalogo} y Fig.~\ref{fig:catalogo}). Los controladores sin acción integral quedan con error permanente: \eBSCat{}~cm el BS v1m y \eLQRCat{}~cm el LQR, que es el más afectado porque su punto de operación ($V_{op}$, $L_{1,op}$) se calcula con el modelo. Los controladores con integral o adaptación lo eliminan: \eBSICat{}~cm el BSI, \eLQICat{}~cm el LQI y \eRBFCat{}~cm el BS-RBF, este último con un tiempo de establecimiento máximo de \tsRBFCat{}~s.
+
+\input{tablas/tab_catalogo}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/fig_catalogo.png}
+\caption{Error $L_2 - r$ y tensión de la bomba con los controladores diseñados con el modelo de catálogo (gemelo digital).}
+\label{fig:catalogo}
+\end{figure}
+
+\paragraph{Degradación del actuador (bomba al 80\,\%).}
+El LQR queda con \eLQRBomba{}~cm de error medio, del mismo orden que en el ensayo real (0,40~cm). El BS v1m es mucho menos sensible (\eBSBomba{}~cm), porque el error de la bomba entra en el lazo interno del backstepping y este lo atenúa. El BSI, el LQI y el BS-RBF lo compensan (\eBSIBomba{}, \eLQIBomba{} y \eRBFBomba{}~cm).
+
+\paragraph{Robustez.}
+Con el retardo duplicado y un ruido tres veces mayor, el BS-RBF mantiene un error de \eRBFRob{}~cm y una desviación de la tensión de \svRBFRob{}~V, sin oscilaciones. La adaptación con $\Gamma_2 = 0{,}2$ conserva un margen amplio: en la sintonía, la oscilación aparece recién con $\Gamma_2 \gtrsim 2$.
+
+\paragraph{Qué aprende la red.}
+La Fig.~\ref{fig:rbf} compara la salida de la red con el error de modelo verdadero, calculado a partir de la diferencia entre los parámetros de catálogo y los identificados, $\Delta_2 = (a_2 - a_2^{cat})\sqrt{L_1} - (a_3 - a_3^{cat})\sqrt{L_2}$. A 15~cm, la red estima \dosRBFquince{}~cm/s frente a un valor real de \dosRealquince{}~cm/s: aprende el error físico del modelo sin conocerlo de antemano. Esto la distingue de la acción integral, que solo acumula el error sin representar su dependencia del nivel.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/fig_rbf_aprendizaje.png}
+\caption{BS-RBF con el modelo de catálogo: error de modelo aprendido por la red frente al error verdadero (arriba) y evolución de los pesos (abajo).}
+\label{fig:rbf}
+\end{figure}
+
+\paragraph{Discusión.}
+La identificación de la planta elimina la mayor parte del error de los controladores basados en modelo, y la acción integral o la adaptación neuronal corrigen el resto cuando los parámetros reales se apartan del modelo. En esta planta, el error de modelo varía poco en el rango de operación (13 a 17~cm), por lo que el BS-RBF y el BSI logran un desempeño equivalente en error. La ventaja del BS-RBF es que estima explícitamente el error de modelo en función del nivel, algo que la integral no hace, y que su estructura admite errores que dependan más del punto de operación. El LQR es el más suave en tensión, pero el más sensible al error de modelo; el LQI lo corrige a costa de un mayor sobrepico.
+
+\paragraph{Trabajo futuro.}
+Implementar el BS-RBF en QUARC y ensayarlo en la planta con el modelo de catálogo, con y sin la red, y con la bomba al 80\,\%.
